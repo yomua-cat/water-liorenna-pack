@@ -7,11 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = parseArgs(process.argv.slice(2));
 const instance = path.resolve(args.instance ?? process.env.WATER_LIORENNA_INSTANCE ?? "");
+const maintenanceVersion = "1.4.0";
 const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
-    path.join(root, "..", "water-liorenna-maintenance", "build/libs/water-liorenna-maintenance-1.3.0.jar"),
+    path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.0.0";
+const version = args.version ?? "1.0.1";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -22,7 +23,7 @@ const managedStatePath = path.join(overridesRoot, "water-liorenna-update", "stat
 const excludedModPrefixes = [
   ["punchy-moves-", "Its bundled terms do not authorize this GitHub distribution."],
   ["townyxaero-client-", "No Modrinth source or redistribution license was found."],
-  ["water-liorenna-maintenance-", "Replaced in the pack by the locally built 1.3.0 release."],
+  ["water-liorenna-maintenance-", `Replaced in the pack by the locally built ${maintenanceVersion} release.`],
 ];
 const excludedResourcePackPrefixes = [
   ["Fluid & Foolish", "The included README requires written permission for redistribution."],
@@ -60,8 +61,8 @@ if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(version)) {
 
 await ensureInstance(instance);
 const maintenanceInfo = await inspectMaintenanceJar(maintenanceJar);
-if (maintenanceInfo.version !== "1.3.0") {
-  throw new Error(`Expected Water Liorenna Maintenance 1.3.0, found ${maintenanceInfo.version}`);
+if (maintenanceInfo.version !== maintenanceVersion) {
+  throw new Error(`Expected Water Liorenna Maintenance ${maintenanceVersion}, found ${maintenanceInfo.version}`);
 }
 
 const configFiles = await syncConfigFiles(instance);

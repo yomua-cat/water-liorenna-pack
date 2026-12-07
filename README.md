@@ -2,20 +2,25 @@
 
 Water Liorenna is a public Fabric client pack for Minecraft 1.21.11.
 
-The initial instance package is `dist/Water-Liorenna-1.0.0.mrpack`. Import it
-into Modrinth App or another launcher that supports the Modrinth pack format.
-The package lists exact third-party file versions and downloads them from
-Modrinth's file CDN. Pack versions, configuration files, and update metadata
-are published from this GitHub repository.
+Download the latest `.mrpack` from
+[GitHub Releases](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)
+and import it into Modrinth App or another launcher that supports the Modrinth
+pack format. Third-party mod files are pinned to exact versions and downloaded
+from Modrinth's file CDN. Pack versions, configuration files, and update
+metadata are published from this GitHub repository.
 
 ## Updates
 
-Download `water-liorenna-updater.jar` from the GitHub Releases page. Run it once
-and choose the instance folder. It remembers the folder for later manual
-updates. Launchers with a pre-launch command can run the same updater before
-Minecraft starts; use the launcher's Java executable and instance-directory
-variable when configuring that command. BakaXL users can open the updater
-directly and press **更新**.
+Starting with pack version 1.0.1, Water Liorenna Maintenance checks for updates
+in the background when Minecraft starts. If a newer pack version is available,
+it waits for Minecraft to close before updating managed files. No updater
+window appears. The background updater log is stored at
+`water-liorenna-update/background.log`.
+
+Existing installations can use `water-liorenna-updater.jar` from the GitHub
+Releases page once to install the updated maintenance mod. After that, the
+maintenance mod checks for future pack updates automatically. The standalone
+updater remains available for manual updates.
 
 The updater only changes files listed in `manifest.tsv`. It compares each
 managed file with its last official hash. Unchanged files follow the pack;
@@ -29,7 +34,7 @@ missing files and records a baseline for later updates.
 
 The pack is based on the Water Liorenna instance used to create version 1.0.0.
 Third-party mod and resource-pack files are pinned by project version and
-SHA-512. Water Liorenna Maintenance 1.3.0 is supplied as a GitHub Release
+SHA-512. Water Liorenna Maintenance 1.4.0 is supplied as a GitHub Release
 asset.
 
 See [distribution notes](DISTRIBUTION.md) for files omitted from the public

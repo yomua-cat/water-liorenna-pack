@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "1.0.0",
+  "versionId": "1.0.1",
   "name": "Water Liorenna",
   "summary": "Water Liorenna client pack for Minecraft 1.21.11.",
   "files": [
@@ -1401,19 +1401,19 @@
       "fileSize": 1968050
     },
     {
-      "path": "mods/water-liorenna-maintenance-1.3.0.jar",
+      "path": "mods/water-liorenna-maintenance-1.4.0.jar",
       "hashes": {
-        "sha1": "3797e143b210f6a535e164429e6d6b885655a167",
-        "sha512": "8b59c8e93d938d86e88b45ccd528aa89b463d2a3d96631683e8d70e04c716916677f871b32cbd1ff60b82883d3d3166f38d02e6335d4548c4eac84033719c77d"
+        "sha1": "49e4b4f0eaee423202c57a3bb633b9b94f85d52f",
+        "sha512": "2ff04a4bffa6ee63cff439208238c12d51c3164e6ea0335a9dbdc1ef6a0b4b973ecc3db65bc06d92f6d9d21438b034a24ca8628aab3097e88590c14c8cc7e448"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.0.0/water-liorenna-maintenance-1.3.0.jar"
+        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.0.1/water-liorenna-maintenance-1.4.0.jar"
       ],
-      "fileSize": 4106727
+      "fileSize": 4137161
     },
     {
       "path": "mods/xaerominimap-fabric-1.21.11-26.6.2.jar",
