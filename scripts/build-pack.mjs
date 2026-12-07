@@ -12,7 +12,7 @@ const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.0.1";
+const version = args.version ?? "1.0.2";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -22,7 +22,6 @@ const overridesRoot = path.join(root, "overrides");
 const managedStatePath = path.join(overridesRoot, "water-liorenna-update", "state.tsv");
 const excludedModPrefixes = [
   ["punchy-moves-", "Its bundled terms do not authorize this GitHub distribution."],
-  ["townyxaero-client-", "No Modrinth source or redistribution license was found."],
   ["water-liorenna-maintenance-", `Replaced in the pack by the locally built ${maintenanceVersion} release.`],
 ];
 const excludedResourcePackPrefixes = [
@@ -67,6 +66,10 @@ if (maintenanceInfo.version !== maintenanceVersion) {
 
 const configFiles = await syncConfigFiles(instance);
 const modFiles = await listFiles(path.join(instance, "mods"), (file) => file.endsWith(".jar"));
+const packagedModFiles = await listFiles(path.join(overridesRoot, "mods"), (file) => file.endsWith(".jar"));
+const packagedModPaths = new Set(
+  packagedModFiles.map((file) => `mods/${path.relative(path.join(overridesRoot, "mods"), file).split(path.sep).join("/")}`),
+);
 const resourcePackFiles = await listFiles(path.join(instance, "resourcepacks"), (file) => file.toLowerCase().endsWith(".zip"));
 const customMaintenancePath = `mods/${path.basename(maintenanceJar)}`;
 const candidates = [
@@ -75,6 +78,9 @@ const candidates = [
 ];
 
 const candidatesToMatch = candidates.filter((candidate) => {
+  if (packagedModPaths.has(candidate.path)) {
+    return false;
+  }
   const name = path.basename(candidate.file);
   const exclusions = candidate.kind === "mod" ? excludedModPrefixes : excludedResourcePackPrefixes;
   return !exclusions.some(([prefix]) => name.toLowerCase().startsWith(prefix.toLowerCase()));
@@ -122,6 +128,20 @@ const maintenanceFile = {
   url: `${releaseBase}/${encodeURIComponent(path.basename(maintenanceJar))}`,
 };
 managedFiles.push(maintenanceFile);
+
+for (const file of packagedModFiles) {
+  const relativePath = `mods/${path.relative(path.join(overridesRoot, "mods"), file).split(path.sep).join("/")}`;
+  const sha512 = await hashFile(file, "sha512");
+  managedFiles.push({
+    path: relativePath,
+    kind: "mod",
+    sha512,
+    sha1: await hashFile(file, "sha1"),
+    size: (await stat(file)).size,
+    url: `${pagesBase}/overrides/${encodePath(relativePath)}`,
+    embedded: true,
+  });
+}
 
 for (const relativePath of configFiles) {
   const source = path.join(instance, ...relativePath.split("/"));
@@ -252,7 +272,9 @@ async function writeModrinthIndex(files, packVersion) {
     name: "Water Liorenna",
     summary: "Water Liorenna client pack for Minecraft 1.21.11.",
     files: files
-      .filter((file) => file.kind === "mod" || file.kind === "resourcepack")
+      .filter((file) =>
+        (file.kind === "mod" || file.kind === "resourcepack") && !file.embedded,
+      )
       .map((file) => ({
         path: file.path,
         hashes: { sha1: file.sha1, sha512: file.sha512 },

@@ -35,7 +35,11 @@ missing files and records a baseline for later updates.
 The pack is based on the Water Liorenna instance used to create version 1.0.0.
 Third-party mod and resource-pack files are pinned by project version and
 SHA-512. Water Liorenna Maintenance 1.4.0 is supplied as a GitHub Release
-asset.
+asset. TownyXaero Client 0.1.0 is included as a pack-managed file hosted by
+GitHub Pages.
+
+New instances start with the bundled multiplayer server list. Background
+updates leave each player's existing server list alone.
 
 See [distribution notes](DISTRIBUTION.md) for files omitted from the public
 baseline and [update format](docs/update-format.md) for the manifest rules.
