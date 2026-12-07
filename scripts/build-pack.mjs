@@ -1,0 +1,378 @@
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { copyFile, mkdir, readFile, readdir, rm, rmdir, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const args = parseArgs(process.argv.slice(2));
+const instance = path.resolve(args.instance ?? process.env.WATER_LIORENNA_INSTANCE ?? "");
+const maintenanceJar = path.resolve(
+  args["maintenance-jar"] ??
+    path.join(root, "..", "water-liorenna-maintenance", "build/libs/water-liorenna-maintenance-1.3.0.jar"),
+);
+const version = args.version ?? "1.0.0";
+const minecraftVersion = "1.21.11";
+const fabricLoaderVersion = "0.20.1";
+const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
+const releaseBase = `https://github.com/yomua-cat/water-liorenna-pack/releases/download/v${version}`;
+const generatedConfigList = path.join(root, ".generated-config-files.txt");
+const overridesRoot = path.join(root, "overrides");
+const managedStatePath = path.join(overridesRoot, "water-liorenna-update", "state.tsv");
+const excludedModPrefixes = [
+  ["punchy-moves-", "Its bundled terms do not authorize this GitHub distribution."],
+  ["townyxaero-client-", "No Modrinth source or redistribution license was found."],
+  ["water-liorenna-maintenance-", "Replaced in the pack by the locally built 1.3.0 release."],
+];
+const excludedResourcePackPrefixes = [
+  ["Fluid & Foolish", "The included README requires written permission for redistribution."],
+  ["Mod Menu Helper", "No Modrinth source was found for this exact file."],
+  ["TrueDiamondArmor", "No verifiable source or redistribution license was found."],
+];
+const excludedConfig = [
+  /^config\/\.DS_Store$/,
+  /\.DS_Store$/,
+  /\.bak$/,
+  /\.before-[^/]+$/,
+  /(^|\/)README\.md$/i,
+  /^config\/spark\//,
+  /^config\/inventoryprofilesnext\//,
+  /^config\/keybind(?:\.json|-servers\/)/,
+  /^config\/lss-client-config\.yaml$/,
+  /^config\/NoChatReports\/NCR-ServerPreferences\.json$/,
+  /^config\/ji-afk-cinematic-incidents\.json$/,
+  /^config\/ji-afk-cinematic\//,
+  /^config\/plasmovoice\/client\.toml$/,
+  /^config\/patpat\/patpat-client-stats\.json5$/,
+  /^config\/showmyworld\/(?:last_played\.json|servers\/)/,
+  /^config\/totemdoll\/(?:styles\/|generated-pack\/)/,
+  /^config\/patpat\/(?:player-list[^/]*|proximity_packet_servers_whitelist\.txt)$/,
+  /^config\/plasmovoice\/meta_cache\.json$/,
+  /^config\/rpc-data\.json$/,
+];
+
+if (!args.instance && !process.env.WATER_LIORENNA_INSTANCE) {
+  throw new Error("Pass --instance <profile-path> or set WATER_LIORENNA_INSTANCE.");
+}
+if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(version)) {
+  throw new Error(`Invalid pack version: ${version}`);
+}
+
+await ensureInstance(instance);
+const maintenanceInfo = await inspectMaintenanceJar(maintenanceJar);
+if (maintenanceInfo.version !== "1.3.0") {
+  throw new Error(`Expected Water Liorenna Maintenance 1.3.0, found ${maintenanceInfo.version}`);
+}
+
+const configFiles = await syncConfigFiles(instance);
+const modFiles = await listFiles(path.join(instance, "mods"), (file) => file.endsWith(".jar"));
+const resourcePackFiles = await listFiles(path.join(instance, "resourcepacks"), (file) => file.toLowerCase().endsWith(".zip"));
+const customMaintenancePath = `mods/${path.basename(maintenanceJar)}`;
+const candidates = [
+  ...modFiles.map((file) => ({ file, path: `mods/${path.basename(file)}`, kind: "mod" })),
+  ...resourcePackFiles.map((file) => ({ file, path: `resourcepacks/${path.basename(file)}`, kind: "resourcepack" })),
+];
+
+const candidatesToMatch = candidates.filter((candidate) => {
+  const name = path.basename(candidate.file);
+  const exclusions = candidate.kind === "mod" ? excludedModPrefixes : excludedResourcePackPrefixes;
+  return !exclusions.some(([prefix]) => name.toLowerCase().startsWith(prefix.toLowerCase()));
+});
+const localHashes = new Map();
+for (const candidate of candidatesToMatch) {
+  localHashes.set(candidate.path, await hashFile(candidate.file, "sha512"));
+}
+const sourceMap = await lookupModrinthVersions([...localHashes.values()]);
+const managedFiles = [];
+const unmatched = [];
+
+for (const candidate of candidatesToMatch) {
+  const sha512 = localHashes.get(candidate.path);
+  const versionInfo = sourceMap.get(sha512);
+  const matchedFile = versionInfo?.files?.find((file) => file.hashes?.sha512?.toLowerCase() === sha512);
+  if (!versionInfo || !matchedFile) {
+    unmatched.push(candidate.path);
+    continue;
+  }
+  managedFiles.push({
+    path: candidate.path,
+    kind: candidate.kind,
+    sha512,
+    sha1: await hashFile(candidate.file, "sha1"),
+    size: (await stat(candidate.file)).size,
+    url: matchedFile.url,
+    versionId: versionInfo.id,
+  });
+}
+
+if (unmatched.length > 0) {
+  throw new Error(
+    `Files have no exact Modrinth hash match. Review and classify them before publishing:\n${unmatched.join("\n")}`,
+  );
+}
+
+const maintenanceSize = (await stat(maintenanceJar)).size;
+const maintenanceFile = {
+  path: customMaintenancePath,
+  kind: "mod",
+  sha512: await hashFile(maintenanceJar, "sha512"),
+  sha1: await hashFile(maintenanceJar, "sha1"),
+  size: maintenanceSize,
+  url: `${releaseBase}/${encodeURIComponent(path.basename(maintenanceJar))}`,
+};
+managedFiles.push(maintenanceFile);
+
+for (const relativePath of configFiles) {
+  const source = path.join(instance, ...relativePath.split("/"));
+  const destination = path.join(overridesRoot, ...relativePath.split("/"));
+  const sha512 = await hashFile(source, "sha512");
+  managedFiles.push({
+    path: relativePath,
+    kind: "config",
+    sha512,
+    sha1: await hashFile(source, "sha1"),
+    size: (await stat(source)).size,
+    url: `${pagesBase}/overrides/${encodePath(relativePath)}`,
+  });
+}
+
+managedFiles.sort((a, b) => a.path.localeCompare(b.path));
+await writeManifest(managedFiles, version);
+await writeModrinthIndex(managedFiles, version);
+await writeInitialState(managedFiles, version);
+await writeBootstrapState(instance, managedFiles, customMaintenancePath);
+await writePackageManifest(maintenanceJar, customMaintenancePath);
+console.log(`Built ${managedFiles.length} managed entries: ${countKind(managedFiles, "mod")} mods, ${countKind(managedFiles, "resourcepack")} resource packs, ${countKind(managedFiles, "config")} config files.`);
+console.log(`Modrinth files matched by SHA-512: ${managedFiles.filter((file) => file.versionId).length}`);
+
+async function ensureInstance(instancePath) {
+  const modsPath = path.join(instancePath, "mods");
+  const configPath = path.join(instancePath, "config");
+  if (!path.isAbsolute(instancePath) || !await exists(modsPath) || !await exists(configPath)) {
+    throw new Error(`Instance path does not contain mods/ and config/: ${instancePath}`);
+  }
+}
+
+async function inspectMaintenanceJar(jarPath) {
+  if (!await exists(jarPath)) {
+    throw new Error(`Maintenance JAR not found: ${jarPath}`);
+  }
+  const output = spawnSync("unzip", ["-p", jarPath, "fabric.mod.json"], { encoding: "utf8" });
+  if (output.status !== 0) {
+    throw new Error(`Could not read fabric.mod.json from ${jarPath}`);
+  }
+  const metadata = JSON.parse(output.stdout);
+  return { version: metadata.version };
+}
+
+async function syncConfigFiles(instancePath) {
+  const files = await listFiles(path.join(instancePath, "config"), () => true);
+  const selected = files
+    .map((file) => `config/${path.relative(path.join(instancePath, "config"), file).split(path.sep).join("/")}`)
+    .filter((relativePath) => !excludedConfig.some((pattern) => pattern.test(relativePath)))
+    .sort();
+
+  const previous = await readTextLines(generatedConfigList);
+  const nextSet = new Set(selected);
+  for (const oldPath of previous) {
+    if (!nextSet.has(oldPath)) {
+      await rm(path.join(overridesRoot, ...oldPath.split("/")), { force: true });
+    }
+  }
+  for (const relativePath of selected) {
+    const source = path.join(instancePath, ...relativePath.split("/"));
+    const destination = path.join(overridesRoot, ...relativePath.split("/"));
+    await mkdir(path.dirname(destination), { recursive: true });
+    await copyFile(source, destination);
+  }
+  await removeEmptyDirectories(path.join(overridesRoot, "config"));
+  await mkdir(path.dirname(generatedConfigList), { recursive: true });
+  await writeFile(generatedConfigList, `${selected.join("\n")}\n`, "utf8");
+  return selected;
+}
+
+async function removeEmptyDirectories(directory) {
+  if (!await exists(directory)) {
+    return;
+  }
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      await removeEmptyDirectories(path.join(directory, entry.name));
+    }
+  }
+  if ((await readdir(directory)).length === 0) {
+    await rmdir(directory);
+  }
+}
+
+async function lookupModrinthVersions(hashes) {
+  const unique = [...new Set(hashes)];
+  const result = new Map();
+  for (let offset = 0; offset < unique.length; offset += 80) {
+    const chunk = unique.slice(offset, offset + 80);
+    const response = await fetch("https://api.modrinth.com/v2/version_files", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "user-agent": "WaterLiorennaPack/1.0 (github.com/yomua-cat/water-liorenna-pack)",
+      },
+      body: JSON.stringify({ hashes: chunk, algorithm: "sha512" }),
+    });
+    if (!response.ok) {
+      throw new Error(`Modrinth hash lookup failed: ${response.status} ${response.statusText}`);
+    }
+    const responseMap = await response.json();
+    for (const [hash, value] of Object.entries(responseMap)) {
+      result.set(hash.toLowerCase(), value);
+    }
+  }
+  return result;
+}
+
+async function writeManifest(files, packVersion) {
+  const lines = [
+    "water-liorenna-manifest\t1",
+    `version\t${packVersion}`,
+    `minecraft\t${minecraftVersion}`,
+    `fabric-loader\t${fabricLoaderVersion}`,
+    `file-count\t${files.length}`,
+  ];
+  for (const file of files) {
+    lines.push(["file", file.path, file.kind, file.sha512, file.url].join("\t"));
+  }
+  await writeFile(path.join(root, "manifest.tsv"), `${lines.join("\n")}\n`, "utf8");
+}
+
+async function writeModrinthIndex(files, packVersion) {
+  const index = {
+    formatVersion: 1,
+    game: "minecraft",
+    versionId: packVersion,
+    name: "Water Liorenna",
+    summary: "Water Liorenna client pack for Minecraft 1.21.11.",
+    files: files
+      .filter((file) => file.kind === "mod" || file.kind === "resourcepack")
+      .map((file) => ({
+        path: file.path,
+        hashes: { sha1: file.sha1, sha512: file.sha512 },
+        env: { client: "required", server: "unsupported" },
+        downloads: [file.url],
+        fileSize: file.size,
+      })),
+    dependencies: {
+      minecraft: minecraftVersion,
+      "fabric-loader": fabricLoaderVersion,
+    },
+  };
+  await writeFile(path.join(root, "modrinth.index.json"), `${JSON.stringify(index, null, 2)}\n`, "utf8");
+}
+
+async function writeInitialState(files, packVersion) {
+  await mkdir(path.dirname(managedStatePath), { recursive: true });
+  const lines = [
+    "water-liorenna-state\t1",
+    `version\t${packVersion}`,
+    ...files.map((file) => ["file", file.path, file.kind, file.sha512].join("\t")),
+  ];
+  await writeFile(managedStatePath, `${lines.join("\n")}\n`, "utf8");
+}
+
+async function writeBootstrapState(instancePath, files, newMaintenancePath) {
+  const sourceState = [];
+  for (const file of files) {
+    const source = path.join(instancePath, ...file.path.split("/"));
+    if (await exists(source)) {
+      sourceState.push({
+        path: file.path,
+        kind: file.kind,
+        sha512: await hashFile(source, "sha512"),
+      });
+    }
+  }
+  const oldMaintenance = path.join(instancePath, "mods", "water-liorenna-maintenance-1.2.0.jar");
+  if (await exists(oldMaintenance)) {
+    sourceState.push({
+      path: "mods/water-liorenna-maintenance-1.2.0.jar",
+      kind: "mod",
+      sha512: await hashFile(oldMaintenance, "sha512"),
+    });
+  }
+  sourceState.sort((a, b) => a.path.localeCompare(b.path));
+  const lines = [
+    "water-liorenna-state\t1",
+    "version\tlegacy-instance",
+    ...sourceState.map((file) => ["file", file.path, file.kind, file.sha512].join("\t")),
+  ];
+  await writeFile(path.join(root, "bootstrap.tsv"), `${lines.join("\n")}\n`, "utf8");
+  if (!files.some((file) => file.path === newMaintenancePath)) {
+    throw new Error("Maintenance JAR was not added to the managed manifest.");
+  }
+}
+
+async function writePackageManifest(maintenanceJarPath, relativePath) {
+  const customEntry = {
+    path: relativePath,
+    sha512: await hashFile(maintenanceJarPath, "sha512"),
+    sha1: await hashFile(maintenanceJarPath, "sha1"),
+  };
+  await writeFile(path.join(root, "release-assets.json"), `${JSON.stringify(customEntry, null, 2)}\n`, "utf8");
+}
+
+async function listFiles(directory, predicate) {
+  const output = [];
+  const entries = await readdir(directory, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === ".DS_Store") {
+      continue;
+    }
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      output.push(...await listFiles(fullPath, predicate));
+    } else if (entry.isFile() && predicate(entry.name)) {
+      output.push(fullPath);
+    }
+  }
+  return output;
+}
+
+async function hashFile(filePath, algorithm) {
+  const bytes = await readFile(filePath);
+  return createHash(algorithm).update(bytes).digest("hex");
+}
+
+async function readTextLines(filePath) {
+  if (!await exists(filePath)) {
+    return [];
+  }
+  return (await readFile(filePath, "utf8")).split(/\r?\n/).filter(Boolean);
+}
+
+async function exists(filePath) {
+  try {
+    await stat(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function encodePath(relativePath) {
+  return relativePath.split("/").map(encodeURIComponent).join("/");
+}
+
+function countKind(files, kind) {
+  return files.filter((file) => file.kind === kind).length;
+}
+
+function parseArgs(argv) {
+  const parsed = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const key = argv[index];
+    if (!key.startsWith("--")) {
+      throw new Error(`Unexpected argument: ${key}`);
+    }
+    parsed[key.slice(2)] = argv[index + 1];
+    index += 1;
+  }
+  return parsed;
+}

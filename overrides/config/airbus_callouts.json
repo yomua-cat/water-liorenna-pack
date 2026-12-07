@@ -1,0 +1,15 @@
+{
+  "terrain": true,
+  "pullUp": true,
+  "sinkRate": true,
+  "stall": true,
+  "easterEggs": true,
+  "windshear": true,
+  "callout100": true,
+  "callout50": true,
+  "callout40": true,
+  "callout30": true,
+  "callout20": true,
+  "callout10": true,
+  "callout5": true
+}

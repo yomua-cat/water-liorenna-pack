@@ -1,0 +1,44 @@
+{
+  "enableMod": true,
+  "renderInFirstPerson": true,
+  "renderWithCape": true,
+  "renderWithElytra": true,
+  "tools": [
+    {
+      "itemId": "minecraft:mace",
+      "components": "",
+      "matchName": false,
+      "matchModelData": false,
+      "matchItemModel": false,
+      "applyToSimilar": "",
+      "enabled": true,
+      "flip": false,
+      "displayContext": "none",
+      "scale": 1.0,
+      "angleX": 0.0,
+      "angleY": 0.0,
+      "angleZ": 0.0,
+      "offsetX": 0.0,
+      "offsetY": 0.0,
+      "offsetZ": 0.0
+    },
+    {
+      "itemId": "minecraft:trident",
+      "components": "",
+      "matchName": false,
+      "matchModelData": false,
+      "matchItemModel": false,
+      "applyToSimilar": "",
+      "enabled": false,
+      "flip": true,
+      "displayContext": "none",
+      "scale": 1.0,
+      "angleX": 0.0,
+      "angleY": 0.0,
+      "angleZ": -40.0,
+      "offsetX": 0.39,
+      "offsetY": -1.38,
+      "offsetZ": -0.49
+    }
+  ]
+}

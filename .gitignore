@@ -1,0 +1,6 @@
+.gradle/
+/updater/
+release-assets/
+dist/
+.generated-config-files.txt
+.DS_Store
