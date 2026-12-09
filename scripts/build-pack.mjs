@@ -12,7 +12,7 @@ const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.0.2";
+const version = args.version ?? "1.0.3";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
