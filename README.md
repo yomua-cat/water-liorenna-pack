@@ -4,16 +4,20 @@
 
 <div align="center">
 
-**Water Liorenna · Minecraft 多人冒险客户端整合包**
+**Water Liorenna · 服务器专用客户端整合包**
 
 [![最新正式版](https://img.shields.io/github/v/release/yomua-cat/water-liorenna-pack?style=flat-square&label=Release&color=087e83)](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)
 ![Minecraft 1.21.11](https://img.shields.io/badge/Minecraft-1.21.11-397849?style=flat-square)
 ![Fabric Loader 0.20.1](https://img.shields.io/badge/Fabric_Loader-0.20.1-365479?style=flat-square)
 [![Modrinth mrpack](https://img.shields.io/badge/Modrinth-.mrpack-146c53?style=flat-square&logo=modrinth&logoColor=white)](https://modrinth.com/app)
 
+🎮 服务器地址：`shenzhen.39network.cc`　｜　🗺️ **[打开 BlueMap 三维地图](http://shenzhen.39network.cc:8100/)**
+
 **[下载最新版](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)**　·　[安装指南](#安装指南)　·　[冒险体验](#冒险体验)　·　[自动更新](#自动更新)　·　[发行记录](https://github.com/yomua-cat/water-liorenna-pack/releases)
 
 </div>
+
+这套 Minecraft 客户端整合包专为 **Water Liorenna 服务器** 构建和优化。部分自研模组与服务器同步开发，专门用来改善服内体验。比如，**TownyXaero Client** 会在 Xaero 的小地图和世界地图上标出城镇领地，探索时抬眼就能看到边界。
 
 ## 安装指南
 
@@ -22,7 +26,7 @@
 
 1. **导入整合包**　在 [Modrinth App](https://modrinth.com/app) 或其他支持 `.mrpack` 的启动器中，选择刚下载的文件导入，无需解压。
 2. **启动游戏**　等待启动器下载模组和资源包，选择 **Water Liorenna** 实例启动。
-3. **进入服务器**　打开「多人游戏」，从预置的服务器列表中选择服务器并加入。
+3. **进入服务器**　打开「多人游戏」，选择预置的 **Water Liorenna**。如果列表里没有这条记录，点击「添加服务器」，在服务器地址栏填入 `shenzhen.39network.cc`。
 
 <details>
 <summary><strong>已有旧实例？查看三个下载文件的用途</strong></summary>
