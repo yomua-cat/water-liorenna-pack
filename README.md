@@ -4,7 +4,9 @@
 
 <div align="center">
 
-**Water Liorenna · 服务器专用客户端整合包**
+**Water Liorenna · Minecraft 1.21.11 克苏鲁题材 MMORPG**
+
+*地图能告诉你谁拥有这片土地，却不会告诉你地底沉睡着什么。*
 
 [![最新正式版](https://img.shields.io/github/v/release/yomua-cat/water-liorenna-pack?style=flat-square&label=Release&color=087e83)](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)
 ![Minecraft 1.21.11](https://img.shields.io/badge/Minecraft-1.21.11-397849?style=flat-square)
@@ -17,7 +19,10 @@
 
 </div>
 
-这套 Minecraft 客户端整合包专为 **Water Liorenna 服务器** 构建和优化。部分自研模组与服务器同步开发，专门用来改善服内体验。比如，**TownyXaero Client** 会在 Xaero 的小地图和世界地图上标出城镇领地，探索时抬眼就能看到边界。
+这套客户端整合包专为 **Water Liorenna 服务器** 构建和优化。在开发服务器的同时，我们也为玩家制作了两款配套工具：[TownyXaero Client](#冒险体验) 在游戏地图上标出城镇领地，[自动更新器](#自动更新) 在游戏退出后更新整合包。
+
+> [!IMPORTANT]
+> **入服要求**：你必须已购买正版 **Minecraft: Java 版**，并使用 **Water Liorenna 客户端整合包** 进入服务器。
 
 ## 安装指南
 
@@ -25,7 +30,7 @@
 > **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。两个 `.jar` 都不用单独安装。
 
 1. **导入整合包**　在 [Modrinth App](https://modrinth.com/app) 或其他支持 `.mrpack` 的启动器中，选择刚下载的文件导入，无需解压。
-2. **启动游戏**　等待启动器下载模组和资源包，选择 **Water Liorenna** 实例启动。
+2. **启动游戏**　使用已购买 Minecraft: Java 版的账号登录启动器，等待模组和资源包下载完成后，启动 **Water Liorenna** 实例。
 3. **进入服务器**　打开「多人游戏」，选择预置的 **Water Liorenna**。如果列表里没有这条记录，点击「添加服务器」，在服务器地址栏填入 `shenzhen.39network.cc`。
 
 <details>
@@ -41,6 +46,12 @@
 
 ## 冒险体验
 
+### 🏘️ 在地图上看清城镇边界
+
+Towny 自带的文字地图用字符表示地块，想看清领地的形状，还得对照自己的位置辨认。我们为 Xaero 开发了 **TownyXaero Client**，把领地范围直接叠加在小地图和世界地图上。赶路时看一眼小地图就能辨认附近的边界，规划路线时则可以打开世界地图查看整片领地。
+
+### 🌌 探索与组队
+
 | 旅途中 | 整合包提供的功能 | 主要模组 |
 | :--- | :--- | :--- |
 | 🏔️ 远眺山海 | 显示远处地形，支持加载光影包 | Voxy、Sodium、Iris |
@@ -52,7 +63,7 @@
 
 ## 自动更新
 
-从 **1.0.1** 起，Maintenance 会在启动游戏时检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
+为了让玩家跟上服务器的更新，我们开发了 **Water Liorenna Maintenance** 和配套更新器。从整合包 **1.0.1** 起，Maintenance 会在启动游戏时检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
 
 | 实例中的内容 | 后台更新时如何处理 |
 | :--- | :--- |
