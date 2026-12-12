@@ -1,5 +1,5 @@
 water-liorenna-manifest	1
-version	1.1.1
+version	1.2.0
 minecraft	1.21.11
 fabric-loader	0.20.1
 file-count	263
@@ -244,7 +244,7 @@ file	mods/visuality-0.7.13+1.21.11.jar	mod	95bd2b491d9f97e11807f5b1462b39c9fbcd3
 file	mods/voxy-0.2.16-beta+1.21.11.jar	mod	d5159e2e745a9c50f16c67c54303b8a991dc5a1954e5cd7edc235c6f24ad2a045cb493e128717ed4e97352366ae83b03b3d73815342421e631c2a8995c48cccb	https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar
 file	mods/voxy-rocksdb-macos-addon-1.4.1.jar	mod	178bdf82091a748329d0e1d5b48b4f0f6b048c2f1199af87a34726ac2220c7752a621be35413d889534ad9caa6bee0f5ce9c6956b98ee5f4f286dc5b708852e0	https://yomua-cat.github.io/water-liorenna-pack/overrides/mods/voxy-rocksdb-macos-addon-1.4.1.jar
 file	mods/WalksyLib-2.0.10+1.21.11.jar	mod	8304f591f865d732db5dbb6918432816fa41f74be4026238efaff4506fc1c3da6bb905bd6b4ad80e134b3ddb9c0e4b19e74ef0c44d2c26862d41a745d31b1363	https://cdn.modrinth.com/data/7P86n6Vg/versions/EsSAFTwv/WalksyLib-2.0.10%2B1.21.11.jar
-file	mods/water-liorenna-maintenance-1.4.1.jar	mod	9dd855a11b88b068a43c9aae7c3b7c9a7cafe129db263c25a971cec717337862c9417d713d2f665e0816e7e73f083526020580e8c1f2839d3b932415ce68bf74	https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.1.1/water-liorenna-maintenance-1.4.1.jar
+file	mods/water-liorenna-maintenance-1.4.2.jar	mod	95b521cb9f4b1defe705421dce329eb967e7116ab688e97536703ea4a35201e52a2aa3f4b2feba486ed8ffa5948e3db5618d9f2b1f7b9ec3c47c40a95dda9737	https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.2.0/water-liorenna-maintenance-1.4.2.jar
 file	mods/xaerominimap-fabric-1.21.11-26.6.2.jar	mod	dd6cb67230b0790f22c4eb7c4bd383a3fe7047e5d0cb0c3acf53b263eaef25c6410ede7b6b5789f2a77d7b6cd294f08d7301f3ceea48d85d2328594de02438fd	https://cdn.modrinth.com/data/1bokaNcj/versions/g0LRDWwe/xaerominimap-fabric-1.21.11-26.6.2.jar
 file	mods/XaeroPlus-2.37.3+fabric-1.21.11-WM1.47.2-MM26.6.2.jar	mod	547673f586e704751ce6d62636180d6e4d75b6cf0181d83c4571521a22cb19aef389c850820375ef40ef080ffe67aaff76a1f5ed2421bd8f321173be77bd8fa1	https://cdn.modrinth.com/data/EnPUzSTg/versions/hqNFy0Zc/XaeroPlus-2.37.3%2Bfabric-1.21.11-WM1.47.2-MM26.6.2.jar
 file	mods/xaeroworldmap-fabric-1.21.11-1.47.2.jar	mod	85fba137b461bd6b68dee71468072082d081d8f8ed2ff2edd13bd57dc3d19bbce5ed77856b360a40384e4a6607fbad48c7c232e179a2504491c215817078aad1	https://cdn.modrinth.com/data/NcUtCpym/versions/ksfmc45B/xaeroworldmap-fabric-1.21.11-1.47.2.jar

@@ -36,13 +36,13 @@
 ### 旧实例修复
 
 > [!IMPORTANT]
-> **1.1.0 及更早版本需要手动修复一次。** 旧版无法启动后台更新器，等待游戏自动更新也无法收到这次修复。
+> **1.1.1 首次启动提示 IMBlocker 版本不兼容时，请手动修复一次。** 此时游戏会在自动更新启动前退出。1.1.0 及更早版本也需要手动修复一次。
 
 1. 完全退出游戏，从[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)下载 `water-liorenna-maintenance-版本号.jar`，保存在下载目录。
 2. 用 Java 21 打开这个文件，点击「选择文件夹」，选择原实例中同时包含 `mods` 和 `config` 的目录。
 3. 点击「修复并更新」，确认目录。看到「更新完成」后再启动游戏。无需重新导入整合包。请勿把下载的 JAR 与旧版一起放进 `mods`。
 
-如果双击没有打开窗口，可在下载目录运行 `java -jar water-liorenna-maintenance-1.4.1.jar`。如果下载的是后续版本，替换成实际文件名即可。
+如果双击没有打开窗口，可在下载目录运行 `java -jar water-liorenna-maintenance-1.4.2.jar`。如果下载的是后续版本，替换成实际文件名即可。
 
 ## 冒险体验
 

@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = parseArgs(process.argv.slice(2));
 const instance = path.resolve(args.instance ?? process.env.WATER_LIORENNA_INSTANCE ?? "");
-const maintenanceVersion = "1.4.1";
+const maintenanceVersion = "1.4.2";
 const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.1.1";
+const version = args.version ?? "1.2.0";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -185,6 +185,15 @@ async function inspectMaintenanceJar(jarPath) {
     throw new Error(`Could not read fabric.mod.json from ${jarPath}`);
   }
   const metadata = JSON.parse(output.stdout);
+  if (metadata.id !== "water_liorenna_maintenance") {
+    throw new Error(`Unexpected Maintenance mod ID: ${metadata.id}`);
+  }
+  const modDependencies = Object.keys(metadata.depends ?? {}).filter(
+    (id) => !["minecraft", "fabricloader", "java"].includes(id),
+  );
+  if (modDependencies.length) {
+    throw new Error(`Maintenance must run without other mods. Found: ${modDependencies.join(", ")}`);
+  }
   return { version: metadata.version };
 }
 
