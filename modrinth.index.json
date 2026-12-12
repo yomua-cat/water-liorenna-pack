@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "1.0.3",
+  "versionId": "1.1.0",
   "name": "Water Liorenna",
   "summary": "Water Liorenna client pack for Minecraft 1.21.11.",
   "files": [
@@ -546,19 +546,19 @@
       "fileSize": 2393199
     },
     {
-      "path": "mods/gla-1.1.3.jar",
+      "path": "mods/gla-1.2.0.jar",
       "hashes": {
-        "sha1": "cb230db9302b262827ffc4b46311751fb04abc5b",
-        "sha512": "d47ec3cba83b0a3bf96ae6d9b4e1b563ec5c1c6d3012428d35080e693884eaca1f578214b6a6f0111667bb949391e9e5417f21540265e9c340e111d0bbda5794"
+        "sha1": "a8e3f1e253557826516f78c3c2b294b20309265e",
+        "sha512": "d13573c33a5aad2d1c8d6bf81cd70c4ecbe1be0e3d7488a284dcd49ec745850c1164e9220550115748b844ff9ce3c2f982d95e564383087de06112f0127e7e75"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/I8Eiesvj/versions/rO6wdSTI/gla-1.1.3.jar"
+        "https://cdn.modrinth.com/data/I8Eiesvj/versions/3y0lo8dU/gla-1.2.0.jar"
       ],
-      "fileSize": 4001676
+      "fileSize": 4203582
     },
     {
       "path": "mods/handycam-2.1.0-beta+1.21.11-fabric.jar",
@@ -576,19 +576,19 @@
       "fileSize": 78033
     },
     {
-      "path": "mods/IMBlocker-6.2.3-fabric+1.21.9-1.21.11.jar",
+      "path": "mods/IMBlocker-6.2.2-fabric+1.21.9-1.21.11.jar",
       "hashes": {
-        "sha1": "a7d8761b73148dae9c7e7d05dc01481c9b042a80",
-        "sha512": "e63dd533575d2bf19ca459f5e8cf68a0c75aa823a51bc8a7e996531acb65eb0ff2149867397c595276123f6439a204fdf8b8bb4f86e02aee71dbe8f0cca6c958"
+        "sha1": "00c57bcdf35ee59acaec598cec3046619b05e048",
+        "sha512": "f06e7e52ccf398307af145fcf7440057accd20df52a57c0d10269f1648170a0b0bd35bc8f999813ecca81d575688e7183680623578ff16541041b6e5412786e1"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/WMDesFsZ/versions/oczHGQUy/IMBlocker-6.2.3-fabric%2B1.21.9-1.21.11.jar"
+        "https://cdn.modrinth.com/data/WMDesFsZ/versions/FE6q4GBN/IMBlocker-6.2.2-fabric%2B1.21.9-1.21.11.jar"
       ],
-      "fileSize": 187636
+      "fileSize": 182105
     },
     {
       "path": "mods/ImmediatelyFast-Fabric-1.14.3+1.21.11.jar",
@@ -801,19 +801,19 @@
       "fileSize": 64891
     },
     {
-      "path": "mods/modmenu-17.1.0-beta.1.jar",
+      "path": "mods/modmenu-17.1.0-beta.2.jar",
       "hashes": {
-        "sha1": "7e86de95b50ccdc3ddcb9572c5eedc61e9282e72",
-        "sha512": "fae662b9667b4fe8ce2d514f66fe567f1b06d08c7ba08d7c14b8fc42aea49b6877bef440444387c4271929082edf5d7e3b07633af63bb2816c20fe052bb720e6"
+        "sha1": "f1231667fbc8407aac21d4310430e1d2cdd0f16b",
+        "sha512": "fe97d4856d27497866da6e5dae9ac426e5b9922426f9e2d8f3e41b651e1fdd932d28c72fcb53b326ce0975e185f31e0912019d8326976f42337cb26f6b23a856"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/mOgUt4GM/versions/apQqV0t1/modmenu-17.1.0-beta.1.jar"
+        "https://cdn.modrinth.com/data/mOgUt4GM/versions/fgxpDAZu/modmenu-17.1.0-beta.2.jar"
       ],
-      "fileSize": 955590
+      "fileSize": 957629
     },
     {
       "path": "mods/moreculling-fabric-1.21.11-1.6.2.jar",
@@ -1161,34 +1161,19 @@
       "fileSize": 431758
     },
     {
-      "path": "mods/skinlayers3d-fabric-1.11.4-mc1.21.11.jar",
+      "path": "mods/skinlayers3d-fabric-1.12.0-mc1.21.11.jar",
       "hashes": {
-        "sha1": "38e389c21847593e447f3af341135ba0ca8829fc",
-        "sha512": "b98c21bb429092aac3c4c583478662a5089e58812c3b65a4a031bce179d226c52c4550f003ef99b029eb8e7c37602e255400296cbf0e31f47f67139d2eb53f23"
+        "sha1": "672b3debe525af671fe35ca346ee388261d75e3e",
+        "sha512": "b5cfd9ced896e6788605fe0967e1daea67b8691852af4f99657c0de2b442a27819433301b2a92c4b6953e9c41d57b2739eb6bccf6734fabc83d339dbf78203ac"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/zV5r3pPn/versions/DsBJ7HB2/skinlayers3d-fabric-1.11.4-mc1.21.11.jar"
+        "https://cdn.modrinth.com/data/zV5r3pPn/versions/3hDVDLMp/skinlayers3d-fabric-1.12.0-mc1.21.11.jar"
       ],
-      "fileSize": 1914056
-    },
-    {
-      "path": "mods/slipstream-1.21.11-fabric-0.1.0.jar",
-      "hashes": {
-        "sha1": "34ed29bffe1f2ac5c0775c9b37f4b615f1af789e",
-        "sha512": "30762a4c320e02f65d7fe3f4a8d338299d2df7f62f42e80c5e49da6dd53c23a2e34b9c3be223c575feecf3bfde6fecc7b16a7392f0d726150d4fb2078260cd64"
-      },
-      "env": {
-        "client": "required",
-        "server": "unsupported"
-      },
-      "downloads": [
-        "https://cdn.modrinth.com/data/XDGYMuZ6/versions/JWf2R01O/slipstream-1.21.11-fabric-0.1.0.jar"
-      ],
-      "fileSize": 193795
+      "fileSize": 1914949
     },
     {
       "path": "mods/smoothscroll-2.6.7.jar",
@@ -1386,19 +1371,19 @@
       "fileSize": 12620254
     },
     {
-      "path": "mods/WalksyLib-2.0.8+1.21.11.jar",
+      "path": "mods/WalksyLib-2.0.10+1.21.11.jar",
       "hashes": {
-        "sha1": "ed513caeccdf6882a59014ffd768a8a78e80adbe",
-        "sha512": "87d54a2f43f7e0cdd69bfc8d232c31010cb6aa72991285eabcf934619a63d7ca836b05d1069a82e970ab9da2ee078a00cc561a492cf1f2cb07625887a6278685"
+        "sha1": "74d8d6ed327d59b612314a35d0db82412da8dcfa",
+        "sha512": "8304f591f865d732db5dbb6918432816fa41f74be4026238efaff4506fc1c3da6bb905bd6b4ad80e134b3ddb9c0e4b19e74ef0c44d2c26862d41a745d31b1363"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/7P86n6Vg/versions/bMGuTU40/WalksyLib-2.0.8%2B1.21.11.jar"
+        "https://cdn.modrinth.com/data/7P86n6Vg/versions/EsSAFTwv/WalksyLib-2.0.10%2B1.21.11.jar"
       ],
-      "fileSize": 1968050
+      "fileSize": 1993738
     },
     {
       "path": "mods/water-liorenna-maintenance-1.4.0.jar",
@@ -1411,7 +1396,7 @@
         "server": "unsupported"
       },
       "downloads": [
-        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.0.3/water-liorenna-maintenance-1.4.0.jar"
+        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.1.0/water-liorenna-maintenance-1.4.0.jar"
       ],
       "fileSize": 4137161
     },
@@ -1493,17 +1478,17 @@
     {
       "path": "resourcepacks/§6§lVanilla Experience+§0.zip",
       "hashes": {
-        "sha1": "1e0261372bcd3ae294ea073f330302f824918786",
-        "sha512": "49ee05cc8e995b576cff053f2a24fbf62775f56c1a6a9701907abc8e42667b7c1999c1c023be2b73a1722b72e7b26191d80ad0830e8e632c2f2920051192709f"
+        "sha1": "2b95fad98a74a2117d8c2d80f3d969bf4b9d93ce",
+        "sha512": "5f3ccfa95be1539098605ac32d07e00ca507dbbddfa40dbf552347c6fec79ea52737b3b861355fbf4506fff220f5108aee9f7ead36d3886719e61cdc95af0823"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/8bf2GogI/versions/UBuTOpY1/%C2%A76%C2%A7lVanilla%20Experience%2B%C2%A70.zip"
+        "https://cdn.modrinth.com/data/8bf2GogI/versions/mkAZb0Yd/%C2%A76%C2%A7lVanilla%20Experience%2B%C2%A70.zip"
       ],
-      "fileSize": 2271703
+      "fileSize": 2002964
     },
     {
       "path": "resourcepacks/Bray's Bow and Arrows v1.2.5.zip",
@@ -1523,17 +1508,17 @@
     {
       "path": "resourcepacks/ChatReportingHelper.zip",
       "hashes": {
-        "sha1": "44019c93133a108eb6307b86d94c083a672ea5cf",
-        "sha512": "169a5396122bcee90ada93db7466abbc8961abb1d0385d5192485be477d6acaf478dd5d4a449bd4e216873a09ff6173538d9041c566fb76c9c915f4e92fda9ea"
+        "sha1": "43c7753b3551d083c2116f56c15562dc14f56bd0",
+        "sha512": "b82d68ea7eaacf0438b48427f470f09b610ace60a68cb5fa596518b0388fd9598b39a15987ff8172d880bb7bf3565835c41ab241a86d19b2a47d0c29b7944218"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/tN4E9NfV/versions/jZL3V8Ji/ChatReportingHelper.zip"
+        "https://cdn.modrinth.com/data/tN4E9NfV/versions/mFwAp5xO/ChatReportingHelper.zip"
       ],
-      "fileSize": 31155
+      "fileSize": 31641
     },
     {
       "path": "resourcepacks/Clear Glass 1.3.0.zip",

@@ -32,11 +32,15 @@ missing files and records a baseline for later updates.
 
 ## Pack Contents
 
-The pack is based on the Water Liorenna instance used to create version 1.0.0.
+The pack is based on the current Water Liorenna reference instance.
 Third-party mod and resource-pack files are pinned by project version and
-SHA-512. Water Liorenna Maintenance 1.4.0 is supplied as a GitHub Release
-asset. TownyXaero Client 0.1.0 is included as a pack-managed file hosted by
-GitHub Pages.
+SHA-512. The self-authored Voxy macOS ARM64 compatibility patch 1.4.1 is
+bundled with the pack and managed by the updater. Water Liorenna Maintenance
+1.4.0 is supplied as a GitHub Release asset. TownyXaero Client 0.1.0 is
+included as a pack-managed file hosted by GitHub Pages.
+
+Version 1.1.0 updates the Voxy compatibility patch for macOS Golden Gate and
+refreshes the managed files from the reference instance.
 
 New instances start with the bundled multiplayer server list. Background
 updates leave each player's existing server list alone.

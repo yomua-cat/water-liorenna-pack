@@ -12,7 +12,7 @@ const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.0.3";
+const version = args.version ?? "1.1.0";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -43,6 +43,8 @@ const excludedConfig = [
   /^config\/ji-afk-cinematic-incidents\.json$/,
   /^config\/ji-afk-cinematic\//,
   /^config\/plasmovoice\/client\.toml$/,
+  /^config\/plasmovoice\/server\//,
+  /^config\/lss-server-config\.yaml$/,
   /^config\/patpat\/patpat-client-stats\.json5$/,
   /^config\/showmyworld\/(?:last_played\.json|servers\/)/,
   /^config\/totemdoll\/(?:styles\/|generated-pack\/)/,
@@ -301,6 +303,14 @@ async function writeInitialState(files, packVersion) {
 }
 
 async function writeBootstrapState(instancePath, files, newMaintenancePath) {
+  if (!files.some((file) => file.path === newMaintenancePath)) {
+    throw new Error("Maintenance JAR was not added to the managed manifest.");
+  }
+  const bootstrapPath = path.join(root, "bootstrap.tsv");
+  if (await exists(bootstrapPath)) {
+    return;
+  }
+
   const sourceState = [];
   for (const file of files) {
     const source = path.join(instancePath, ...file.path.split("/"));
@@ -326,10 +336,7 @@ async function writeBootstrapState(instancePath, files, newMaintenancePath) {
     "version\tlegacy-instance",
     ...sourceState.map((file) => ["file", file.path, file.kind, file.sha512].join("\t")),
   ];
-  await writeFile(path.join(root, "bootstrap.tsv"), `${lines.join("\n")}\n`, "utf8");
-  if (!files.some((file) => file.path === newMaintenancePath)) {
-    throw new Error("Maintenance JAR was not added to the managed manifest.");
-  }
+  await writeFile(bootstrapPath, `${lines.join("\n")}\n`, "utf8");
 }
 
 async function writePackageManifest(maintenanceJarPath, relativePath) {

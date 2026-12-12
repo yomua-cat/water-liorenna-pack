@@ -22,6 +22,10 @@ lists unchanged.
 TownyXaero Client 0.1.0 is bundled from `overrides/mods/` and managed through
 the update manifest.
 
+Voxy macOS ARM64 Compatibility 1.4.1 is bundled from
+`overrides/mods/voxy-rocksdb-macos-addon-1.4.1.jar` and managed through the
+update manifest.
+
 The source instance also contains local history, backup, server-specific, and
 generated files. These stay out of the published baseline, including
 `options.txt`, logs, saves, screenshots, cached server data,

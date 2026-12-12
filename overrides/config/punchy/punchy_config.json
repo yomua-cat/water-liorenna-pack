@@ -25,7 +25,7 @@
   "enableCustomWalk": true,
   "enableSprintArmSwing": true,
   "enableFallArmAnimation": true,
-  "sprintArmSwingIntensity": 1.0,
+  "sprintArmSwingIntensity": -0.97,
   "sprintArmSwingSpeed": 0.0,
   "enableFreezeShake": true,
   "enableFreezeArmOverlay": true,
