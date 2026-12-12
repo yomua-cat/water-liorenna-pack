@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/water-liorenna.png" width="100%" alt="Water Liorenna · 暮色下的山林与湖泊">
+  <img src="docs/water-liorenna.png" width="100%" alt="Water Liorenna · 苍白森林与雾中的湖泊">
 </p>
 
 <div align="center">
@@ -19,7 +19,7 @@
 
 </div>
 
-这套客户端整合包专为 **Water Liorenna 服务器** 构建和优化。在开发服务器的同时，我们也为玩家制作了两款配套工具：[TownyXaero Client](#冒险体验) 在游戏地图上标出城镇领地，[自动更新器](#自动更新) 在游戏退出后更新整合包。
+这套客户端整合包专为 **Water Liorenna 服务器** 构建和优化。
 
 > [!IMPORTANT]
 > **入服要求**：你必须已购买正版 **Minecraft: Java 版**，并使用 **Water Liorenna 客户端整合包** 进入服务器。
@@ -59,7 +59,7 @@ Towny 自带的文字地图用字符表示地块，想看清领地的形状，�
 | 🎧 听声辨路 | 脚步声随脚下材质变化，周围环境影响声音的回响 | Presence Footsteps、Sound Physics Remastered |
 | 💬 组队交流 | 在支持语音的服务器中与附近的玩家交谈 | Plasmo Voice |
 
-[1.1.0](https://github.com/yomua-cat/water-liorenna-pack/releases/tag/v1.1.0) 针对 macOS Golden Gate 更新了自研的 Voxy macOS ARM64 兼容补丁（1.4.1）。整合包还包含 TownyXaero Client 0.1.0 和 Water Liorenna Maintenance 1.4.0。
+Water Liorenna 兼容模组集中处理整合包中的输入法和 Voxy 等兼容性问题。
 
 ## 自动更新
 
