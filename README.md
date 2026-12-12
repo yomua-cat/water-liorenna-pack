@@ -1,49 +1,68 @@
-# Water Liorenna
+<p align="center">
+  <img src="docs/water-liorenna.png" width="100%" alt="Water Liorenna · 暮色下的山林与湖泊">
+</p>
 
-Water Liorenna is a public Fabric client pack for Minecraft 1.21.11.
+<div align="center">
 
-Download the latest `.mrpack` from
-[GitHub Releases](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)
-and import it into Modrinth App or another launcher that supports the Modrinth
-pack format. Third-party mod files are pinned to exact versions and downloaded
-from Modrinth's file CDN. Pack versions, configuration files, and update
-metadata are published from this GitHub repository.
+**Water Liorenna · Minecraft 多人冒险客户端整合包**
 
-## Updates
+[![最新正式版](https://img.shields.io/github/v/release/yomua-cat/water-liorenna-pack?style=flat-square&label=Release&color=087e83)](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)
+![Minecraft 1.21.11](https://img.shields.io/badge/Minecraft-1.21.11-397849?style=flat-square)
+![Fabric Loader 0.20.1](https://img.shields.io/badge/Fabric_Loader-0.20.1-365479?style=flat-square)
+[![Modrinth mrpack](https://img.shields.io/badge/Modrinth-.mrpack-146c53?style=flat-square&logo=modrinth&logoColor=white)](https://modrinth.com/app)
 
-Starting with pack version 1.0.1, Water Liorenna Maintenance checks for updates
-in the background when Minecraft starts. If a newer pack version is available,
-it waits for Minecraft to close before updating managed files. No updater
-window appears. The background updater log is stored at
-`water-liorenna-update/background.log`.
+**[下载最新版](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)**　·　[安装指南](#安装指南)　·　[冒险体验](#冒险体验)　·　[自动更新](#自动更新)　·　[发行记录](https://github.com/yomua-cat/water-liorenna-pack/releases)
 
-Existing installations can use `water-liorenna-updater.jar` from the GitHub
-Releases page once to install the updated maintenance mod. After that, the
-maintenance mod checks for future pack updates automatically. The standalone
-updater remains available for manual updates.
+</div>
 
-The updater only changes files listed in `manifest.tsv`. It compares each
-managed file with its last official hash. Unchanged files follow the pack;
-modified files remain local. Files installed by the player that are not in the
-managed state are left alone. If updater state is missing, the updater uses
-`bootstrap.tsv` to recognize the original Water Liorenna instance and applies
-its updates during that run. If it cannot identify the instance, it only adds
-missing files and records a baseline for later updates.
+## 安装指南
 
-## Pack Contents
+> [!TIP]
+> **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。两个 `.jar` 都不用单独安装。
 
-The pack is based on the current Water Liorenna reference instance.
-Third-party mod and resource-pack files are pinned by project version and
-SHA-512. The self-authored Voxy macOS ARM64 compatibility patch 1.4.1 is
-bundled with the pack and managed by the updater. Water Liorenna Maintenance
-1.4.0 is supplied as a GitHub Release asset. TownyXaero Client 0.1.0 is
-included as a pack-managed file hosted by GitHub Pages.
+1. **导入整合包**　在 [Modrinth App](https://modrinth.com/app) 或其他支持 `.mrpack` 的启动器中，选择刚下载的文件导入，无需解压。
+2. **启动游戏**　等待启动器下载模组和资源包，选择 **Water Liorenna** 实例启动。
+3. **进入服务器**　打开「多人游戏」，从预置的服务器列表中选择服务器并加入。
 
-Version 1.1.0 updates the Voxy compatibility patch for macOS Golden Gate and
-refreshes the managed files from the reference instance.
+<details>
+<summary><strong>已有旧实例？查看三个下载文件的用途</strong></summary>
 
-New instances start with the bundled multiplayer server list. Background
-updates leave each player's existing server list alone.
+| 发行附件 | 什么时候用 |
+| :--- | :--- |
+| `Water-Liorenna-版本号.mrpack` | 新建实例，包含默认配置和服务器列表。 |
+| `water-liorenna-updater.jar` | 手动更新，或为旧实例安装 Maintenance，之后即可自动检查更新。 |
+| `water-liorenna-maintenance-版本号.jar` | 负责后台检查更新的客户端模组，供整合包和更新器安装。 |
 
-See [distribution notes](DISTRIBUTION.md) for files omitted from the public
-baseline and [update format](docs/update-format.md) for the manifest rules.
+</details>
+
+## 冒险体验
+
+| 旅途中 | 整合包提供的功能 | 主要模组 |
+| :--- | :--- | :--- |
+| 🏔️ 远眺山海 | 显示远处地形，支持加载光影包 | Voxy、Sodium、Iris |
+| 🧭 探索地图 | 用小地图辨认方向，打开世界地图查看走过的区域 | Xaero’s Minimap、Xaero’s World Map、XaeroPlus |
+| 🎧 听声辨路 | 脚步声随脚下材质变化，周围环境影响声音的回响 | Presence Footsteps、Sound Physics Remastered |
+| 💬 组队交流 | 在支持语音的服务器中与附近的玩家交谈 | Plasmo Voice |
+
+[1.1.0](https://github.com/yomua-cat/water-liorenna-pack/releases/tag/v1.1.0) 针对 macOS Golden Gate 更新了自研的 Voxy macOS ARM64 兼容补丁（1.4.1）。整合包还包含 TownyXaero Client 0.1.0 和 Water Liorenna Maintenance 1.4.0。
+
+## 自动更新
+
+从 **1.0.1** 起，Maintenance 会在启动游戏时检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
+
+| 实例中的内容 | 后台更新时如何处理 |
+| :--- | :--- |
+| 与上次官方版本一致的受管理文件 | 跟随新版更新或移除 |
+| 你改过的受管理配置 | 保留本地修改 |
+| 你主动删除的受管理配置 | 保持删除状态 |
+| 你自行添加的非受管模组和资源包 | 原样保留 |
+| 多人游戏服务器列表 | 仅新建实例时预置，后台更新不会覆盖 |
+
+<details>
+<summary><strong>如何查看更新结果？旧实例没有更新记录怎么办？</strong></summary>
+
+打开实例目录中的 `water-liorenna-update/background.log` 查看后台更新日志。
+
+更新器会用 `water-liorenna-update/state.tsv` 记录上一次的官方文件校验值。记录缺失或无法读取时，更新器会通过 [bootstrap.tsv](bootstrap.tsv) 识别旧实例。识别成功后立即更新；无法识别时，只补齐缺失文件，并为下次更新建立记录。
+
+</details>
