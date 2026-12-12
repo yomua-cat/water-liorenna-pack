@@ -27,22 +27,22 @@
 ## 安装指南
 
 > [!TIP]
-> **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。两个 `.jar` 都不用单独安装。
+> **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。整合包已包含 Maintenance，无需再下载 `.jar`。
 
 1. **导入整合包**　在 [Modrinth App](https://modrinth.com/app) 或其他支持 `.mrpack` 的启动器中，选择刚下载的文件导入，无需解压。
 2. **启动游戏**　使用已购买 Minecraft: Java 版的账号登录启动器，等待模组和资源包下载完成后，启动 **Water Liorenna** 实例。
 3. **进入服务器**　打开「多人游戏」，选择预置的 **Water Liorenna**。如果列表里没有这条记录，点击「添加服务器」，在服务器地址栏填入 `shenzhen.39network.cc`。
 
-<details>
-<summary><strong>已有旧实例？查看三个下载文件的用途</strong></summary>
+### 旧实例修复
 
-| 发行附件 | 什么时候用 |
-| :--- | :--- |
-| `Water-Liorenna-版本号.mrpack` | 新建实例，包含默认配置和服务器列表。 |
-| `water-liorenna-updater.jar` | 手动更新，或为旧实例安装 Maintenance，之后即可自动检查更新。 |
-| `water-liorenna-maintenance-版本号.jar` | 负责后台检查更新的客户端模组，供整合包和更新器安装。 |
+> [!IMPORTANT]
+> **1.1.0 及更早版本需要手动修复一次。** 旧版无法启动后台更新器，等待游戏自动更新也无法收到这次修复。
 
-</details>
+1. 完全退出游戏，从[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)下载 `water-liorenna-maintenance-版本号.jar`，保存在下载目录。
+2. 用 Java 21 打开这个文件，点击「选择文件夹」，选择原实例中同时包含 `mods` 和 `config` 的目录。
+3. 点击「修复并更新」，确认目录。看到「更新完成」后再启动游戏。无需重新导入整合包。请勿把下载的 JAR 与旧版一起放进 `mods`。
+
+如果双击没有打开窗口，可在下载目录运行 `java -jar water-liorenna-maintenance-1.4.1.jar`。如果下载的是后续版本，替换成实际文件名即可。
 
 ## 冒险体验
 
@@ -63,7 +63,7 @@ Water Liorenna 兼容模组集中处理整合包中的输入法和 Voxy 等兼�
 
 ## 自动更新
 
-为了让玩家跟上服务器的更新，我们开发了 **Water Liorenna Maintenance** 和配套更新器。从整合包 **1.0.1** 起，Maintenance 会在启动游戏时检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
+从整合包 **1.1.1** 起，**Water Liorenna Maintenance** 集成了自动检查和手动修复功能。启动游戏时，Maintenance 会在后台检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
 
 | 实例中的内容 | 后台更新时如何处理 |
 | :--- | :--- |

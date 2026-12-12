@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-pack_version="${1:-1.1.0}"
+pack_version="${1:-1.1.1}"
 script_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 repo_root="$(dirname "$script_dir")"
 output_dir="$repo_root/dist"
