@@ -19,10 +19,15 @@ New imports include `servers.dat`, the template's `version:` and `key_` lines
 from `options.txt`, `config/keybind.json` and the Water Liorenna key profiles
 for `shenzhen.39network.cc` with and without the default port. These files
 stay outside the update manifest so background updates preserve player settings.
-Only for pack 1.2.1, Maintenance 1.4.3 applies the template's matching keys,
-the two server key profiles and Punchy/Punchy Moves key bindings once at startup.
+For packs 1.2.1 and 1.3.0, Maintenance applies the template's matching keys,
+the two server key profiles and Punchy/Punchy Moves key bindings once across both versions.
 Backups and completion markers live in `water-liorenna-update/keybinds-1.2.1/`.
 Punchy Moves configuration is bundled as managed config, without its JAR.
+
+Water Liorenna Resource Recovery 0.2.0 is a managed, pack-only JAR in
+`overrides/mods/`. Its preset records template order and accepted file hashes.
+The three excluded ZIPs are optional; their contents are not redistributed.
+Real Arrow Tip is a client mod fetched from Modrinth and is also installed in the template.
 
 TownyXaero Client 0.1.0 is bundled from `overrides/mods/` and managed through
 the update manifest.
