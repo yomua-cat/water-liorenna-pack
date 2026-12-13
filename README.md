@@ -27,7 +27,15 @@
 ## 安装指南
 
 > [!TIP]
-> **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。整合包已包含 Maintenance，无需再下载 `.jar`。
+> **第一次游玩？** 在[最新发行页](https://github.com/yomua-cat/water-liorenna-pack/releases/latest)的 **Assets** 中，只需下载以 `.mrpack` 结尾的文件。整合包已包含 Maintenance，无需单独下载更新器。
+
+> [!IMPORTANT]
+> **Punchy Moves 需要手动安装。** 受原作者的分发授权限制，Water Liorenna 的 GitHub 发行包无法将该模组自动安装到游戏实例中。整合包已预置该模组的镜头、表情和按键配置。
+>
+> 如需使用第三人称动作和表情，请先导入整合包，确保游戏已关闭，再打开 **Water Liorenna 实例文件夹**：
+>
+> 1. 从 [Modrinth 下载 Punchy! Moves（Minecraft 1.21.11 · Fabric）](https://modrinth.com/mod/punchymoves/versions?g=1.21.11&l=fabric)，将 `.jar` 文件放入 `mods` 文件夹。
+> 2. 下载配套的 [Fluid & Foolish 动画资源包](https://modrinth.com/resourcepack/fluid-foolish)，将 `.zip` 文件放入 `resourcepacks` 文件夹，无需解压。启动游戏后，在「选项 → 资源包」中启用它。
 
 1. **导入整合包**　在 [Modrinth App](https://modrinth.com/app) 或其他支持 `.mrpack` 的启动器中，选择刚下载的文件导入，无需解压。
 2. **启动游戏**　使用已购买 Minecraft: Java 版的账号登录启动器，等待模组和资源包下载完成后，启动 **Water Liorenna** 实例。
@@ -36,8 +44,6 @@
 默认按键为 <kbd>X</kbd> 快速施法、<kbd>Z</kbd> 不义游戏、<kbd>M</kbd> 世界地图。
 
 **1.2.1 和 1.3.0 共用一次按键调整。** 尚未应用过预设的旧实例会在更新后首次启动时覆盖一次对应的按键。已在 1.2.1 完成调整的玩家不会再次被覆盖。原文件会备份到 `water-liorenna-update/keybinds-1.2.1/`。之后可在「选项 → 控制 → 按键绑定」中重新改键，后续启动和常规更新会保留你的设置。
-
-整合包预置了 Punchy Moves 的镜头、表情和按键配置，需自行安装该模组后才能使用。
 
 ### 旧实例修复
 
