@@ -1,0 +1,11 @@
+{
+  "serverAddress": "shenzhen.39network.cc",
+  "bindings": {
+    "quick_cast": "key.keyboard.x",
+    "boogie_woogie": "key.keyboard.z"
+  },
+  "displayNames": {
+    "quick_cast": "Quick Cast",
+    "boogie_woogie": "不义游戏"
+  }
+}

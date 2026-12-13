@@ -1,0 +1,9 @@
+{
+  "serverAddress": "shenzhen.39network.cc:25565",
+  "bindings": {
+    "quick_cast": "key.keyboard.x"
+  },
+  "displayNames": {
+    "quick_cast": "Quick Cast"
+  }
+}

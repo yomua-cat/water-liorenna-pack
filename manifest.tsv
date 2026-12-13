@@ -1,5 +1,5 @@
 water-liorenna-manifest	1
-version	1.2.0
+version	1.2.1
 minecraft	1.21.11
 fabric-loader	0.20.1
 file-count	263
@@ -94,7 +94,7 @@ file	config/punchy_moves/face.json	config	d6b7e86c8015d4310225d38c23a4931553f046
 file	config/punchy_moves/faces/31901d8a04c27a39d68ab2038f4d50204d575339.txt	config	64286e30bcd71ac80d7a48418956943299f8bc92221307ab19d4f3e856b8138aae6c72088fb56e8f7df5efa42231f6dd36487f00972ba3171fc0f0e5dbf87bcb	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy_moves/faces/31901d8a04c27a39d68ab2038f4d50204d575339.txt
 file	config/punchy_moves/keybindings.json	config	b1ef2679d534df1aaa39233deebb63482b6ccfc09ace7020e520ab24ed5242c2fe67a5f694ec25af91889225499924ae8768f9f59770699e4c42fa0eb65c1eb9	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy_moves/keybindings.json
 file	config/punchy_moves/tutorial_seen_v1	config	75244b3c4eff246045fccc2bf79e9b4493074b21dbda0ea5fc5d39919361df42aec1374212eb402be76390ca3e67f00518f4db906a29f0f39b1755903574cd4f	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy_moves/tutorial_seen_v1
-file	config/punchy_moves/update.json	config	600daa88a11a54d47caa6cae9b151ec67f8438b5b07cfbc0787abebd4b35a0ea5697b91c4f592fefb4d0e50eee7b9965ce722bf47fc2c075c7b40068b834c57e	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy_moves/update.json
+file	config/punchy_moves/update.json	config	2f25e1acfddbaa3facd33fb3306c4a13770f131c5b9f29141c48e83f899e7500b85e835639db478d609296648fb77662c00a10f8bb461ff1e6ed8e28ff30a690	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy_moves/update.json
 file	config/punchy/menu_prefs.json	config	d9d5799eb727d04f93afb4f2ee2feda720420b5871c71795962a7725ee0f7934dd9439b410bbe082c7bd9b4fd654c4d46ff7b7fdf7284cdc7d8a9b60edf94755	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy/menu_prefs.json
 file	config/punchy/punchy_config.json	config	756308bd39b17fdc4104758acf32ced3eaa876ca0879e0f21655f1794fb54c8f913b48ac5e0c63febbf515d005f5a5005d37772150f390cc02d14a42312cbd70	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy/punchy_config.json
 file	config/punchy/triggerable-keybindings.json	config	0608e6c00726063dbab294bf07e79e8217cb631902ffd6c9e44dff0784bccf93a88070c26228654f805860513236aee52fcc618b21f7beb1b1a787e03defbfd5	https://yomua-cat.github.io/water-liorenna-pack/overrides/config/punchy/triggerable-keybindings.json
@@ -244,7 +244,7 @@ file	mods/visuality-0.7.13+1.21.11.jar	mod	95bd2b491d9f97e11807f5b1462b39c9fbcd3
 file	mods/voxy-0.2.16-beta+1.21.11.jar	mod	d5159e2e745a9c50f16c67c54303b8a991dc5a1954e5cd7edc235c6f24ad2a045cb493e128717ed4e97352366ae83b03b3d73815342421e631c2a8995c48cccb	https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar
 file	mods/voxy-rocksdb-macos-addon-1.4.1.jar	mod	178bdf82091a748329d0e1d5b48b4f0f6b048c2f1199af87a34726ac2220c7752a621be35413d889534ad9caa6bee0f5ce9c6956b98ee5f4f286dc5b708852e0	https://yomua-cat.github.io/water-liorenna-pack/overrides/mods/voxy-rocksdb-macos-addon-1.4.1.jar
 file	mods/WalksyLib-2.0.10+1.21.11.jar	mod	8304f591f865d732db5dbb6918432816fa41f74be4026238efaff4506fc1c3da6bb905bd6b4ad80e134b3ddb9c0e4b19e74ef0c44d2c26862d41a745d31b1363	https://cdn.modrinth.com/data/7P86n6Vg/versions/EsSAFTwv/WalksyLib-2.0.10%2B1.21.11.jar
-file	mods/water-liorenna-maintenance-1.4.2.jar	mod	95b521cb9f4b1defe705421dce329eb967e7116ab688e97536703ea4a35201e52a2aa3f4b2feba486ed8ffa5948e3db5618d9f2b1f7b9ec3c47c40a95dda9737	https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.2.0/water-liorenna-maintenance-1.4.2.jar
+file	mods/water-liorenna-maintenance-1.4.3.jar	mod	d84fddbb8cacb634832836ecd3bb8beefe4d5590beed8dd669a2143a5a6e3ab6fc4af8e6bdde29970d2d3b1b7105e48d41e21261ea5e2c3116361890bb953f55	https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.2.1/water-liorenna-maintenance-1.4.3.jar
 file	mods/xaerominimap-fabric-1.21.11-26.6.2.jar	mod	dd6cb67230b0790f22c4eb7c4bd383a3fe7047e5d0cb0c3acf53b263eaef25c6410ede7b6b5789f2a77d7b6cd294f08d7301f3ceea48d85d2328594de02438fd	https://cdn.modrinth.com/data/1bokaNcj/versions/g0LRDWwe/xaerominimap-fabric-1.21.11-26.6.2.jar
 file	mods/XaeroPlus-2.37.3+fabric-1.21.11-WM1.47.2-MM26.6.2.jar	mod	547673f586e704751ce6d62636180d6e4d75b6cf0181d83c4571521a22cb19aef389c850820375ef40ef080ffe67aaff76a1f5ed2421bd8f321173be77bd8fa1	https://cdn.modrinth.com/data/EnPUzSTg/versions/hqNFy0Zc/XaeroPlus-2.37.3%2Bfabric-1.21.11-WM1.47.2-MM26.6.2.jar
 file	mods/xaeroworldmap-fabric-1.21.11-1.47.2.jar	mod	85fba137b461bd6b68dee71468072082d081d8f8ed2ff2edd13bd57dc3d19bbce5ed77856b360a40384e4a6607fbad48c7c232e179a2504491c215817078aad1	https://cdn.modrinth.com/data/NcUtCpym/versions/ksfmc45B/xaeroworldmap-fabric-1.21.11-1.47.2.jar

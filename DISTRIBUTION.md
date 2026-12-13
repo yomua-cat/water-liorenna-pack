@@ -15,9 +15,14 @@ These current-instance files are omitted from the public baseline:
 | `resourcepacks/TrueDiamondArmor.zip` | No verifiable source or redistribution license was found. |
 | `resourcepacks/ji-afk-cinematic-local/` | This folder has no bundled music assets and its README says to share only music the user may redistribute. |
 
-The pack includes a default `servers.dat` for new imports. This file is
-outside the update manifest, so background updates leave existing server
-lists unchanged.
+New imports include `servers.dat`, the template's `version:` and `key_` lines
+from `options.txt`, `config/keybind.json` and the Water Liorenna key profiles
+for `shenzhen.39network.cc` with and without the default port. These files
+stay outside the update manifest so background updates preserve player settings.
+Only for pack 1.2.1, Maintenance 1.4.3 applies the template's matching keys,
+the two server key profiles and Punchy/Punchy Moves key bindings once at startup.
+Backups and completion markers live in `water-liorenna-update/keybinds-1.2.1/`.
+Punchy Moves configuration is bundled as managed config, without its JAR.
 
 TownyXaero Client 0.1.0 is bundled from `overrides/mods/` and managed through
 the update manifest.
@@ -28,6 +33,6 @@ update manifest.
 
 The source instance also contains local history, backup, server-specific, and
 generated files. These stay out of the published baseline, including
-`options.txt`, logs, saves, screenshots, cached server data,
+non-keyboard preferences from `options.txt`, logs, saves, screenshots, cached server data,
 player lists, voice-chat server records, Rich Presence state, local statistics,
 generated character styles, and backup files.

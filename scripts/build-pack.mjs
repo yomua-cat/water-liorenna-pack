@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = parseArgs(process.argv.slice(2));
 const instance = path.resolve(args.instance ?? process.env.WATER_LIORENNA_INSTANCE ?? "");
-const maintenanceVersion = "1.4.2";
+const maintenanceVersion = "1.4.3";
 const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.2.0";
+const version = args.version ?? "1.2.1";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -67,6 +67,7 @@ if (maintenanceInfo.version !== maintenanceVersion) {
 }
 
 const configFiles = await syncConfigFiles(instance);
+await syncKeyDefaults(instance);
 const modFiles = await listFiles(path.join(instance, "mods"), (file) => file.endsWith(".jar"));
 const packagedModFiles = await listFiles(path.join(overridesRoot, "mods"), (file) => file.endsWith(".jar"));
 const packagedModPaths = new Set(
@@ -195,6 +196,29 @@ async function inspectMaintenanceJar(jarPath) {
     throw new Error(`Maintenance must run without other mods. Found: ${modDependencies.join(", ")}`);
   }
   return { version: metadata.version };
+}
+
+// Like servers.dat, these are first-import defaults, never managed updates.
+async function syncKeyDefaults(instancePath) {
+  const lines = (await readFile(path.join(instancePath, "options.txt"), "utf8")).split(/\r?\n/);
+  const versionLine = lines.find((line) => /^version:\d+$/.test(line));
+  const bindings = lines.filter((line) => line.startsWith("key_"));
+  if (!versionLine || !bindings.length || bindings.some((line) =>
+    !/^key_[^:\s]+:(?:key\.(?:keyboard|mouse)\.[\w.]+|scancode\.\d+)$/.test(line)
+  )) {
+    throw new Error("Invalid or missing key bindings in the template options.txt");
+  }
+  await writeFile(path.join(overridesRoot, "options.txt"), [versionLine, ...bindings, ""].join("\n"));
+
+  const serverDir = "config/keybind-servers";
+  await mkdir(path.join(overridesRoot, serverDir), { recursive: true });
+  for (const file of [
+    "config/keybind.json",
+    `${serverDir}/shenzhen.39network.cc.json`,
+    `${serverDir}/shenzhen.39network.cc_25565.json`,
+  ]) {
+    await copyFile(path.join(instancePath, file), path.join(overridesRoot, file));
+  }
 }
 
 async function syncConfigFiles(instancePath) {
