@@ -12,7 +12,7 @@ const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.3.1";
+const version = args.version ?? "1.3.2";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -93,6 +93,7 @@ for (const candidate of candidatesToMatch) {
   localHashes.set(candidate.path, await hashFile(candidate.file, "sha512"));
 }
 const sourceMap = await lookupModrinthVersions([...localHashes.values()]);
+const previousManifest = await readManifestSources(path.join(root, "manifest.tsv"));
 const managedFiles = [];
 const unmatched = [];
 
@@ -101,6 +102,18 @@ for (const candidate of candidatesToMatch) {
   const versionInfo = sourceMap.get(sha512);
   const matchedFile = versionInfo?.files?.find((file) => file.hashes?.sha512?.toLowerCase() === sha512);
   if (!versionInfo || !matchedFile) {
+    const previous = previousManifest.get(candidate.path);
+    if (previous?.sha512 === sha512 && isAllowedDownloadUrl(previous.url)) {
+      managedFiles.push({
+        path: candidate.path,
+        kind: candidate.kind,
+        sha512,
+        sha1: await hashFile(candidate.file, "sha1"),
+        size: (await stat(candidate.file)).size,
+        url: previous.url,
+      });
+      continue;
+    }
     unmatched.push(candidate.path);
     continue;
   }
@@ -227,6 +240,13 @@ async function syncConfigFiles(instancePath) {
     .map((file) => `config/${path.relative(path.join(instancePath, "config"), file).split(path.sep).join("/")}`)
     .filter((relativePath) => !excludedConfig.some((pattern) => pattern.test(relativePath)))
     .sort();
+  const totemdollStyles = path.join(instancePath, "config", "totemdoll", "styles");
+  if (await exists(totemdollStyles)) {
+    for (const file of await listFiles(totemdollStyles, () => true)) {
+      selected.push(`config/${path.relative(path.join(instancePath, "config"), file).split(path.sep).join("/")}`);
+    }
+  }
+  selected.sort();
 
   const previous = await readTextLines(generatedConfigList);
   const nextSet = new Set(selected);
@@ -283,6 +303,39 @@ async function lookupModrinthVersions(hashes) {
     }
   }
   return result;
+}
+
+async function readManifestSources(manifestPath) {
+  const result = new Map();
+  if (!await exists(manifestPath)) {
+    return result;
+  }
+  const lines = (await readFile(manifestPath, "utf8")).split(/\r?\n/);
+  if (lines[0] !== "water-liorenna-manifest\t1") {
+    return result;
+  }
+  for (const line of lines.slice(1)) {
+    const fields = line.split("\t");
+    if (fields.length === 5 && fields[0] === "file") {
+      result.set(fields[1], { sha512: fields[3], url: fields[4] });
+    }
+  }
+  return result;
+}
+
+function isAllowedDownloadUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:"
+      && !url.username
+      && !url.password
+      && !url.hash
+      && (url.hostname === "cdn.modrinth.com"
+        || url.hostname === "github.com"
+        || url.hostname === "yomua-cat.github.io");
+  } catch {
+    return false;
+  }
 }
 
 async function writeManifest(files, packVersion) {

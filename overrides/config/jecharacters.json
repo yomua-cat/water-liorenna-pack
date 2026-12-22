@@ -1,16 +1,36 @@
 {
+  "schemaVersion": 2,
   "general": {
-    "EnumKeyboard": "QUANPIN",
-    "EnableFZh2z": "true",
-    "EnableFSh2s": "true",
-    "EnableFCh2c": "true",
-    "EnableFAng2an": "true",
-    "EnableFIng2in": "true",
-    "EnableFEng2en": "true",
-    "EnableFU2v": "true",
-    "EnableQuote": "false"
+    "enumKeyboard": "QUANPIN",
+    "enableFZh2z": true,
+    "enableFSh2s": true,
+    "enableFCh2c": true,
+    "enableFAng2an": true,
+    "enableFIng2in": true,
+    "enableFEng2en": true,
+    "enableFU2v": true,
+    "enableChat": true,
+    "enableQuote": false
+  },
+  "extendedFuzzy": {
+    "enableFL2n": false,
+    "enableFF2h": false,
+    "enableFR2l": false,
+    "enableFK2g": false,
+    "enableFIang2ian": false,
+    "enableFUang2uan": false,
+    "polyphoneMode": "ANY"
+  },
+  "shuangpin": {
+    "useCustomShuangpin": false,
+    "activeCustomShuangpinId": ""
+  },
+  "ui": {
+    "themeId": "ore-dark",
+    "reducedMotion": false,
+    "soundEnabled": true
   },
   "utilities": {
-    "EnableVerbose": "false"
+    "enableVerbose": false
   }
 }
