@@ -83,7 +83,7 @@ Water Liorenna 兼容模组集中处理整合包中的输入法和 Voxy 等兼�
 
 从整合包 **1.1.1** 起，**Water Liorenna Maintenance** 集成了自动检查和手动修复功能。启动游戏时，Maintenance 会在后台检查版本。发现新版后，更新器会等到游戏退出再更新文件，全程不弹窗。下次启动时即可使用更新后的内容。
 
-从 **1.3.1** 起，更新检查和 GitHub 文件下载优先使用 GitHub，失败时自动尝试深圳服务器镜像。Modrinth 文件保持原下载来源。旧版首次升级到 1.3.1 仍需访问 GitHub；无法自动更新时，可下载发行页中的独立更新器，在游戏关闭后选择原实例更新。若 GitHub 完全无法访问，请向管理员获取同一份独立更新器。镜像部署与限额见[维护说明](docs/update-mirror.md)。
+从 **1.3.1** 起，更新检查和 GitHub 文件下载优先使用 GitHub，失败时自动尝试深圳服务器镜像。Modrinth 文件保持原下载来源。无法自动更新时，可下载发行页中的 `water-liorenna-maintenance-版本号.jar`，在游戏关闭后选择原实例进行修复；Maintenance 已包含更新检查和手动修复功能，无需另行下载 updater。若 GitHub 完全无法访问，请向管理员获取 Maintenance JAR。镜像部署与限额见[维护说明](docs/update-mirror.md)。
 
 
 | 实例中的内容 | 后台更新时如何处理 |
