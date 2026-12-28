@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "1.3.2",
+  "versionId": "1.3.3",
   "name": "Water Liorenna",
   "summary": "Water Liorenna client pack for Minecraft 1.21.11.",
   "files": [
@@ -111,19 +111,19 @@
       "fileSize": 890753
     },
     {
-      "path": "mods/chat_heads-1.3.3-fabric-1.21.11.jar",
+      "path": "mods/chat_heads-1.3.7-fabric-1.21.11.jar",
       "hashes": {
-        "sha1": "fd21c60430472d376863170f3f529f481c497172",
-        "sha512": "0bab93319a3fae20199642f29028c6dfbe14c60b478a92fb2c799693e006eff45c9529bdca385e295569943b16332137f26edf2653bb900c17f605d82bfaa31a"
+        "sha1": "f3ccb865c5ca24920aef0038c6f46b66a6c9fc45",
+        "sha512": "596c96ab50cba2e5c2ffb3767bb737767513587d5468b6baec1fc0f592591ddcf00ed4998fb6dce4f04c8c31ad169611e876f2df7a008a4b9eaffa82deff1983"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/ZnrVIaYy/chat_heads-1.3.3-fabric-1.21.11.jar"
+        "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/aWcseAFa/chat_heads-1.3.7-fabric-1.21.11.jar"
       ],
-      "fileSize": 100208
+      "fileSize": 100229
     },
     {
       "path": "mods/chatanimation-fabric-1.3.6+mc1.21.11.jar",
@@ -561,19 +561,19 @@
       "fileSize": 4155539
     },
     {
-      "path": "mods/handycam-2.1.0-beta+1.21.11-fabric.jar",
+      "path": "mods/handycam-2.1.1+1.21.11-fabric.jar",
       "hashes": {
-        "sha1": "55d96af7465d0b58122d8be94c234f03980a5702",
-        "sha512": "345032a12f7c7dc2741aff7a5b545b62543602ba3093751217a649ecc5dc1168bbecacdca65fbc40d6249cce72f001a56efa46df00c42e3032a076993d228b04"
+        "sha1": "4db14450143f30524a1ea5dbc327eb37f3e69618",
+        "sha512": "3e7ff96641b23fe24828a17fb83df8bdada94cd16f79605b745dd199f5676758b5bf78d5d3ceaec03e8b21bbcc419168f49af9ccfa64ad481491487ff529bbf1"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/kONpDzH3/versions/zpmDfqUV/handycam-2.1.0-beta%2B1.21.11-fabric.jar"
+        "https://cdn.modrinth.com/data/kONpDzH3/versions/qp7jcEhG/handycam-2.1.1%2B1.21.11-fabric.jar"
       ],
-      "fileSize": 78033
+      "fileSize": 80384
     },
     {
       "path": "mods/IMBlocker-6.2.4-fabric+1.21.9-1.21.11.jar",
@@ -591,19 +591,19 @@
       "fileSize": 187637
     },
     {
-      "path": "mods/ImmediatelyFast-Fabric-1.14.4+1.21.11.jar",
+      "path": "mods/ImmediatelyFast-Fabric-1.14.5+1.21.11.jar",
       "hashes": {
-        "sha1": "f8b73455a14b575fb6627076a4a422140844895e",
-        "sha512": "d8e22ec825a94e10aed6d2b3da258eed2517b86f67c8ef1f5a8cb014ca96227c6d52223c33e39dafefc0ecd3223d87fd13348a9ea8286c1271d3de952586cf27"
+        "sha1": "1c5127e6096abc35e7b0aaac2204735e9d2368f1",
+        "sha512": "7fb7c978fc8323c85c65478ff97fc08bbe0b9e5db7333297dbbfd3d9a2347aca76ac575728ab1f6876964f1a7d08ac7de0d2309fab0127849c2a5e236e46c02c"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/5ZwdcRci/versions/H6kGSQ5g/ImmediatelyFast-Fabric-1.14.4%2B1.21.11.jar"
+        "https://cdn.modrinth.com/data/5ZwdcRci/versions/cXgZrUSN/ImmediatelyFast-Fabric-1.14.5%2B1.21.11.jar"
       ],
-      "fileSize": 310833
+      "fileSize": 310965
     },
     {
       "path": "mods/interactivestuff-1.21.11-0.8.0.jar",
@@ -666,19 +666,34 @@
       "fileSize": 2807718
     },
     {
-      "path": "mods/jecharacters-1.21.11-fabric-5.1.0.jar",
+      "path": "mods/jacaranda-1.2.0-fabric-1.21.11.jar",
       "hashes": {
-        "sha1": "9a48f963c737e78dfaed3b56b9deae3b1f340012",
-        "sha512": "1fc3fe54439744ec3a3277250eca368c0c44af7156b9ed8f9d0be6fdc0078aa549bba1daa59f12d9bc54db184ac1fca0b6805b202c9ab1e9eb68136dacbd8087"
+        "sha1": "3c305fa07955acf33ac6da35c9bf8d38bd786477",
+        "sha512": "fa2e812599b9fa6bcf0c61a4ecd6410fe4b90838812b8bdf439ca60b048fd21563a604ee78a1f9d700d439190b524651a0971a5aae563a19588d618b4c52e054"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/I7k4B65h/versions/U6GzTdsh/jecharacters-1.21.11-fabric-5.1.0.jar"
+        "https://cdn.modrinth.com/data/yLDE8hgv/versions/dO7Cppo4/jacaranda-1.2.0-fabric-1.21.11.jar"
       ],
-      "fileSize": 1627399
+      "fileSize": 1269827
+    },
+    {
+      "path": "mods/jecharacters-1.21.11-fabric-5.1.1.jar",
+      "hashes": {
+        "sha1": "93410508b2cbe761b42dd287343b5c143af65d4e",
+        "sha512": "6ea553e43ccd045118d764849c3a3ee73fe17ff04224b76309d9c312c55ce56bed87955418793f46a6b078f0459cdc59416a377b87be57ec1b0f18161bf482da"
+      },
+      "env": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/I7k4B65h/versions/JAOGvW0G/jecharacters-1.21.11-fabric-5.1.1.jar"
+      ],
+      "fileSize": 1627549
     },
     {
       "path": "mods/ji-afk-cinematic-fabric-1.21.9-1.21.11-2.4.0.jar",
@@ -741,19 +756,19 @@
       "fileSize": 635283
     },
     {
-      "path": "mods/lod-server-support-fabric-0.24.1+1.21.11.jar",
+      "path": "mods/lod-server-support-fabric-0.25.0+1.21.11.jar",
       "hashes": {
-        "sha1": "afca2311d8442a3f126d656f43bb3c0399639ac1",
-        "sha512": "3e43d8a70ab93f4a83c171c8b60f5c47c8fdd78589b503ac4cbe30ec368c369101c3288603482c4b678f7cbf4ec1952cc1b270c32984773784901a9dbf0a0002"
+        "sha1": "32cf3be94cecc9f1e0da6a104bc8085c6b0065a7",
+        "sha512": "2b750612da4d1b76a0bc8a1c39bd5aa50ec4bc3f7a45b44c4a1b6b25b6a7c8e3421fdef968b32c48b031ef364ed1c72c7b4f1c565ccba4795ee694858a243727"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/lKiXKLvv/versions/agYSrphC/lod-server-support-fabric-0.24.1%2B1.21.11.jar"
+        "https://cdn.modrinth.com/data/lKiXKLvv/versions/Xznnm1yZ/lod-server-support-fabric-0.25.0%2B1.21.11.jar"
       ],
-      "fileSize": 9501523
+      "fileSize": 9532520
     },
     {
       "path": "mods/logcleaner-2.0.0-fabric.jar",
@@ -981,19 +996,19 @@
       "fileSize": 268662
     },
     {
-      "path": "mods/plasmovoice-fabric-1.21.11-2.2.1.jar",
+      "path": "mods/plasmovoice-fabric-1.21.11-2.2.2.jar",
       "hashes": {
-        "sha1": "95b4e8b7f1a2884ae426d70580694b1a91bbd818",
-        "sha512": "3b7f9e3d1bdb99c4a18206b0e9ecc77719119c5e589605c2bbc4e5a2c0a583b95f72866f5e526ca7cc88e4c510d1375bbe7d1f2383eeffc977b46b1ff073da49"
+        "sha1": "5ebb9b8373642768cc3ea0844d7a3e84449849b9",
+        "sha512": "c01e1798cf46a5d0158cd4ab069ac0fad939bd8f24d7a5153c7a374cb878593380fdb9a9c56277e132dd6dbb81c452f87192579bbac291b19a72b92068420c5a"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/1bZhdhsH/versions/y1tjWXYx/plasmovoice-fabric-1.21.11-2.2.1.jar"
+        "https://cdn.modrinth.com/data/1bZhdhsH/versions/SpqtU2hJ/plasmovoice-fabric-1.21.11-2.2.2.jar"
       ],
-      "fileSize": 14496290
+      "fileSize": 14495941
     },
     {
       "path": "mods/PresenceFootsteps-1.12.4+1.21.11.jar",
@@ -1039,6 +1054,21 @@
         "https://cdn.modrinth.com/data/8aoMKplv/versions/hrj1USSC/punchy-3.2c-fabric-1.21.11.jar"
       ],
       "fileSize": 4438831
+    },
+    {
+      "path": "mods/punchy-moves-1.1-fabric-1.21.11.jar",
+      "hashes": {
+        "sha1": "25a61ee3018e7422b39d89abfe8bccc4b6349bcb",
+        "sha512": "8546731dcc68d7c53075db8819046b4deaf4837e669baea340ef53a488136527cc516d25a095a5bca10788473511e0394a3a56fe874bd41e3d0d70d1f6d94899"
+      },
+      "env": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/mzgtK8pY/versions/1EU9Lww1/punchy-moves-1.1-fabric-1.21.11.jar"
+      ],
+      "fileSize": 1861329
     },
     {
       "path": "mods/PuzzlesLib-v21.11.13-mc1.21.11-Fabric.jar",
@@ -1386,19 +1416,19 @@
       "fileSize": 12620254
     },
     {
-      "path": "mods/WalksyLib-2.0.10+1.21.11.jar",
+      "path": "mods/WalksyLib-2.0.12+1.21.11.jar",
       "hashes": {
-        "sha1": "74d8d6ed327d59b612314a35d0db82412da8dcfa",
-        "sha512": "8304f591f865d732db5dbb6918432816fa41f74be4026238efaff4506fc1c3da6bb905bd6b4ad80e134b3ddb9c0e4b19e74ef0c44d2c26862d41a745d31b1363"
+        "sha1": "32edc496f7ef458540f3239343db157a5424bb65",
+        "sha512": "c2acf3197599a52809f66cc354e4e35cfbb954fb3ded9a40f41a98ad95192c54432ffc6f262fd469511a77b0e4e39c755c51dabdb042d323a671d9f1805c05e8"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/7P86n6Vg/versions/EsSAFTwv/WalksyLib-2.0.10%2B1.21.11.jar"
+        "https://cdn.modrinth.com/data/7P86n6Vg/versions/rmyD3CZv/WalksyLib-2.0.12%2B1.21.11.jar"
       ],
-      "fileSize": 1993738
+      "fileSize": 2082506
     },
     {
       "path": "mods/water-liorenna-maintenance-1.4.5.jar",
@@ -1411,7 +1441,7 @@
         "server": "unsupported"
       },
       "downloads": [
-        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.3.2/water-liorenna-maintenance-1.4.5.jar"
+        "https://github.com/yomua-cat/water-liorenna-pack/releases/download/v1.3.3/water-liorenna-maintenance-1.4.5.jar"
       ],
       "fileSize": 4200721
     },
@@ -1523,15 +1553,15 @@
     {
       "path": "resourcepacks/ChatReportingHelper.zip",
       "hashes": {
-        "sha1": "13bd56b99b03e3d2452d0a36f825fa31e25e88e7",
-        "sha512": "cec5493c3fdfed0f5e9a9e2452e9036fe72fda24eca7a835e0de9a69416c971ea90239eaa3bfa4626be756b7f871b6865fe05c3481e528d720131491b43d8881"
+        "sha1": "5857f32fea7997c6dbd93386889b484cd4d19650",
+        "sha512": "5668914783c4b0175d4fb6ee44066c106e26b54efeb75b73b0d25c371b47215a4f03e815be40dcdbffee08354d477e3087e98fa6d38591cb06651aad46377834"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/tN4E9NfV/versions/ysqMNLYR/ChatReportingHelper.zip"
+        "https://cdn.modrinth.com/data/tN4E9NfV/versions/z4FrnTst/ChatReportingHelper.zip"
       ],
       "fileSize": 38904
     },
@@ -1549,21 +1579,6 @@
         "https://cdn.modrinth.com/data/Mqy1I80f/versions/cSvPz6kf/Clear%20Glass%201.3.0.zip"
       ],
       "fileSize": 153437
-    },
-    {
-      "path": "resourcepacks/Enchantment Outlines.zip",
-      "hashes": {
-        "sha1": "3f38aac8df4c9ae74dacc94081a156168fdb0a86",
-        "sha512": "793956ac85a48f83a0536f0bfbfab81331733642173055b82fe14fbb37689dfe898dabb6ee4aac719848c139d4df90424d4498358bc9a88bc0c65e14e171b251"
-      },
-      "env": {
-        "client": "required",
-        "server": "unsupported"
-      },
-      "downloads": [
-        "https://cdn.modrinth.com/data/A32gwfe8/versions/OQyBZ2nD/Enchantment%20Outlines.zip"
-      ],
-      "fileSize": 2044618
     },
     {
       "path": "resourcepacks/FA+All_Extensions-v1.10.3.zip",
@@ -1596,6 +1611,21 @@
       "fileSize": 92779
     },
     {
+      "path": "resourcepacks/Fluid & Foolish 1.0.2.zip",
+      "hashes": {
+        "sha1": "018b1a144010ba1fe6f99591f87d9681274d4665",
+        "sha512": "863ea7ddb8e6d7d7ec5ae0c2beb14a35df217790c58b9324f1d650a38ca48abae267f58f9e08289715a324a0e0f55097c3c748a03ee0c30626a884e2750e7789"
+      },
+      "env": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/fQdwNxte/versions/I5GDSl0i/Fluid%20%26%20Foolish%201.0.2.zip"
+      ],
+      "fileSize": 1884975
+    },
+    {
       "path": "resourcepacks/Fresh Food.zip",
       "hashes": {
         "sha1": "1f9c35b4a897b2fd0a97b21658207195d5f554dd",
@@ -1611,19 +1641,19 @@
       "fileSize": 1393149
     },
     {
-      "path": "resourcepacks/FreshAnimations_v1.11.2_1.20+.zip",
+      "path": "resourcepacks/FreshAnimations_v1.11.3_1.20+.zip",
       "hashes": {
-        "sha1": "c0f564f3b9c12762923015eefad53edbdbbd3d96",
-        "sha512": "e64c2fc73d2c61f6814d1223ac2a2bb1dda7ed55edb75efef23449475140a42ef2a490c4789f42e022eca96ffa6b50b63de70a2858fc7b257421b36aab5c10b3"
+        "sha1": "93b351858ff374e187f9e87dce88fbd2ea69e865",
+        "sha512": "caf0f158dca509c5182156e2dfa8e959e302548062942982e1a4ba8b0f4813c3553c91ffcc8eda4dd2169db67ddc053a04237aeb1c4265de3fe0a3ca0d5fa23a"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/50dA9Sha/versions/HC1XRKGD/FreshAnimations_v1.11.2_1.20%2B.zip"
+        "https://cdn.modrinth.com/data/50dA9Sha/versions/Mhvuk1Hn/FreshAnimations_v1.11.3_1.20%2B.zip"
       ],
-      "fileSize": 742790
+      "fileSize": 743111
     },
     {
       "path": "resourcepacks/Low Fire.zip",
@@ -1688,17 +1718,17 @@
     {
       "path": "resourcepacks/SodiumTranslations.zip",
       "hashes": {
-        "sha1": "97fd04a6bf31a944b1947b6c0e8bafa17a4015d0",
-        "sha512": "ec9b11fa545930ecd968af8cae037fd2caaeeacc0d0523ed7b879906efd902c3a642c350b5a8bdc50f798bf907c2653500d7b0fb2a6bf8869020fae35483c1d8"
+        "sha1": "4d3f98875a062e2612d8fa94c44a0ea04416ea8c",
+        "sha512": "3ef6363ed68cb297a811f4f936d8ba7316e34c248f40fdda208b581a76e790ca5f91abaaf21f0fb3be750f09157809bc8720b8cc3b04266e79848e22ede6c96d"
       },
       "env": {
         "client": "required",
         "server": "unsupported"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/yfDziwn1/versions/4FTfregF/SodiumTranslations.zip"
+        "https://cdn.modrinth.com/data/yfDziwn1/versions/Lb91v9dc/SodiumTranslations.zip"
       ],
-      "fileSize": 292497
+      "fileSize": 292568
     },
     {
       "path": "resourcepacks/voxytranslate1.8.zip",

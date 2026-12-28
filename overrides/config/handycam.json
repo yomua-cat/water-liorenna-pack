@@ -1,10 +1,12 @@
 {
-  "configVersion": 4,
+  "configVersion": 5,
+  "advancedSettings": false,
   "effectsEnabled": true,
   "disableInCreativeFlight": true,
   "enableEffectsThirdPerson": false,
-  "enableEffectsSecondPerson": false,
   "enableVanillaFov": true,
+  "hideCrosshair": false,
+  "hideHands": false,
   "masterIntensity": 1.0,
   "noiseOctaves": 4,
   "breathEnabled": true,
@@ -25,7 +27,7 @@
   "landingYawMax": 2.5,
   "damageEnabled": true,
   "damageIntensity": 2.0,
-  "damageDecay": 1.2,
+  "damageDecay": 1.5,
   "turnSway": 0.096,
   "maxTurnRoll": 3.0,
   "cameraSwayEnabled": true,
@@ -34,7 +36,7 @@
   "swayPitchLag": 0.14,
   "jumpEnabled": true,
   "jumpIntensity": 4.1,
-  "jumpDecay": 5.1,
+  "jumpDecay": 6.0,
   "strafeTiltEnabled": true,
   "strafeTiltIntensity": 2.4,
   "strafeTiltDecay": 1.0,
@@ -65,5 +67,5 @@
   "lightningEnabled": true,
   "explosionIntensity": 1.5,
   "explosionMaxDistance": 20.0,
-  "explosionDecay": 0.6
+  "explosionDecay": 0.8
 }

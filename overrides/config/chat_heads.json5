@@ -7,5 +7,6 @@
 	"handleSystemMessages": true,
 	"drawShadow": true,
 	"rightPadding": 1,
-	"nameAliases": { }
+	"nameAliases": { },
+	"detectNameAliases": true
 }

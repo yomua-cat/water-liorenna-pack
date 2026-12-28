@@ -155,3 +155,4 @@ key_key.punchy_moves.emote.cool_emote:key.keyboard.unknown
 key_key.punchy_moves.emote.shuuba_dance:key.keyboard.unknown
 key_key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.unknown
 key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.unknown
+key_key.jacaranda.open:key.keyboard.unknown

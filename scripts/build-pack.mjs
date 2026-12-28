@@ -12,20 +12,28 @@ const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.3.2";
+const version = args.version ?? "1.3.3";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
 const releaseBase = `https://github.com/yomua-cat/water-liorenna-pack/releases/download/v${version}`;
+const pinnedModrinthFiles = [
+  {
+    localPrefix: "punchy-moves-",
+    projectId: "mzgtK8pY",
+    versionId: "1EU9Lww1",
+    gameVersion: minecraftVersion,
+    loader: "fabric",
+    filename: "punchy-moves-1.1-fabric-1.21.11.jar",
+  },
+];
 const generatedConfigList = path.join(root, ".generated-config-files.txt");
 const overridesRoot = path.join(root, "overrides");
 const managedStatePath = path.join(overridesRoot, "water-liorenna-update", "state.tsv");
 const excludedModPrefixes = [
-  ["punchy-moves-", "Its bundled terms do not authorize this GitHub distribution."],
   ["water-liorenna-maintenance-", `Replaced in the pack by the locally built ${maintenanceVersion} release.`],
 ];
 const excludedResourcePackPrefixes = [
-  ["Fluid & Foolish", "The included README requires written permission for redistribution."],
   ["Mod Menu Helper", "No Modrinth source was found for this exact file."],
   ["TrueDiamondArmor", "No verifiable source or redistribution license was found."],
 ];
@@ -85,6 +93,11 @@ const candidatesToMatch = candidates.filter((candidate) => {
     return false;
   }
   const name = path.basename(candidate.file);
+  if (candidate.kind === "mod" && pinnedModrinthFiles.some((file) =>
+    name.toLowerCase().startsWith(file.localPrefix.toLowerCase())
+  )) {
+    return false;
+  }
   const exclusions = candidate.kind === "mod" ? excludedModPrefixes : excludedResourcePackPrefixes;
   return !exclusions.some(([prefix]) => name.toLowerCase().startsWith(prefix.toLowerCase()));
 });
@@ -126,6 +139,14 @@ for (const candidate of candidatesToMatch) {
     url: matchedFile.url,
     versionId: versionInfo.id,
   });
+}
+
+for (const pinned of pinnedModrinthFiles) {
+  const file = await lookupPinnedModrinthFile(pinned);
+  if (managedFiles.some((entry) => entry.path === file.path)) {
+    throw new Error(`Pinned Modrinth file conflicts with another managed path: ${file.path}`);
+  }
+  managedFiles.push(file);
 }
 
 if (unmatched.length > 0) {
@@ -303,6 +324,38 @@ async function lookupModrinthVersions(hashes) {
     }
   }
   return result;
+}
+
+async function lookupPinnedModrinthFile(pinned) {
+  const response = await fetch(`https://api.modrinth.com/v2/version/${pinned.versionId}`, {
+    headers: {
+      "user-agent": "WaterLiorennaPack/1.0 (github.com/yomua-cat/water-liorenna-pack)",
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`Pinned Modrinth version lookup failed: ${response.status} ${response.statusText}`);
+  }
+  const versionInfo = await response.json();
+  if (versionInfo.project_id !== pinned.projectId ||
+      !versionInfo.game_versions?.includes(pinned.gameVersion) ||
+      !versionInfo.loaders?.includes(pinned.loader)) {
+    throw new Error(`Pinned Modrinth version does not match the expected project or platform: ${pinned.versionId}`);
+  }
+  const matchedFile = versionInfo.files?.find((file) =>
+    file.filename === pinned.filename && file.hashes?.sha512 && file.hashes?.sha1
+  );
+  if (!matchedFile || !isAllowedDownloadUrl(matchedFile.url)) {
+    throw new Error(`Pinned Modrinth file is missing or has an unsupported URL: ${pinned.filename}`);
+  }
+  return {
+    path: `mods/${pinned.filename}`,
+    kind: "mod",
+    sha512: matchedFile.hashes.sha512.toLowerCase(),
+    sha1: matchedFile.hashes.sha1.toLowerCase(),
+    size: matchedFile.size,
+    url: matchedFile.url,
+    versionId: versionInfo.id,
+  };
 }
 
 async function readManifestSources(manifestPath) {
