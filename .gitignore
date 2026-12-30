@@ -1,6 +1,7 @@
 .gradle/
 /updater/
 release-assets/
+manifest-signing-private.pk8
 dist/
 .generated-config-files.txt
 .DS_Store

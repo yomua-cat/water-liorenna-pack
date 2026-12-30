@@ -8,6 +8,7 @@ import fcntl
 import hmac
 import hashlib
 import http.server
+import ipaddress
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -17,32 +18,41 @@ import re
 import shutil
 import socket
 import ssl
+import stat
 import subprocess
 import tempfile
 import threading
 import time
-from urllib.parse import urlsplit
+import uuid
+from urllib.parse import urljoin, urlsplit
 
 PAGES = "https://yomua-cat.github.io/water-liorenna-pack/"
 RELEASE_PATH = "/yomua-cat/water-liorenna-pack/releases/download/"
 PREFIX = "/water-liorenna-pack/"
 HASH = re.compile(r"[0-9a-f]{128}\Z")
+TICKET_VERSION = "v1"
+TICKET_MAX_AGE = 24 * 60 * 60
+PLAYER_DAILY_DEFAULT = 64 * 1024 ** 2
 CHINA = timezone(timedelta(hours=8))
 
 
-def write_json(path, value):
+def write_json(path, value, mode=None):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, ensure_ascii=False) + "\n", encoding="utf-8")
+    if mode is not None and os.name == "posix":
+        os.chmod(temporary, mode)
     os.replace(temporary, path)
 
 
 class Limits:
-    """Shared application-body bandwidth, daily budget and per-IP request limits."""
+    """Shared bandwidth, global and per-player byte budgets, and per-IP request limits."""
 
-    def __init__(self, path, bytes_per_second, daily_bytes, requests_per_minute):
+    def __init__(self, path, bytes_per_second, daily_bytes, requests_per_minute,
+                 per_player_daily_bytes=PLAYER_DAILY_DEFAULT):
         self.path = path
         self.rate = bytes_per_second
         self.daily_limit = daily_bytes
+        self.player_daily_limit = per_player_daily_bytes
         self.requests_per_minute = requests_per_minute
         self.lock = threading.Lock()
         self.day = self.today()
@@ -50,16 +60,29 @@ class Limits:
         self.reserved = 0
         self.requests = 0
         self.completed = 0
+        self.player_used = {}
+        self.player_reserved = {}
         self.clients = {}
         self.tokens = 0.0
         self.updated = time.monotonic()
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError("Traffic state path must be a regular file.")
         if path.exists():
+            if os.name == "posix":
+                os.chmod(path, 0o600)
             saved = json.loads(path.read_text(encoding="utf-8"))
             if saved["day"] == self.day:
                 # Outstanding reservations from an interrupted process count conservatively.
                 self.used = int(saved["bytes"]) + int(saved.get("reserved", 0))
                 self.requests = int(saved.get("requests", 0))
                 self.completed = int(saved.get("completed", 0))
+                self.player_used = {
+                    subject: int(amount) + int(saved.get("player_reserved", {}).get(subject, 0))
+                    for subject, amount in saved.get("players", {}).items()
+                }
+                for subject, amount in saved.get("player_reserved", {}).items():
+                    if subject not in self.player_used:
+                        self.player_used[subject] = int(amount)
 
     @staticmethod
     def today():
@@ -69,12 +92,14 @@ class Limits:
         if self.today() != self.day:
             self.day = self.today()
             self.used = self.requests = self.completed = 0
+            self.player_used = {}
             # Existing transfers retain their reservation across midnight.
 
     def save(self):
         write_json(self.path, {"day": self.day, "bytes": self.used,
-                             "reserved": self.reserved, "requests": self.requests,
-                             "completed": self.completed})
+                              "reserved": self.reserved, "requests": self.requests,
+                              "completed": self.completed, "players": self.player_used,
+                              "player_reserved": self.player_reserved}, mode=0o600)
 
     def admit(self, client):
         with self.lock:
@@ -89,21 +114,31 @@ class Limits:
             self.requests += 1
             return True
 
-    def reserve(self, size):
+    def reserve(self, size, subject):
         with self.lock:
             self.reset_day()
-            if self.used + self.reserved + size > self.daily_limit:
+            if (self.used + self.reserved + size > self.daily_limit
+                    or self.player_used.get(subject, 0)
+                    + self.player_reserved.get(subject, 0) + size > self.player_daily_limit):
                 return False
             self.reserved += size
+            self.player_reserved[subject] = self.player_reserved.get(subject, 0) + size
             self.save()
             return True
 
-    def finish(self, reserved, sent, complete):
+    def finish(self, reserved, sent, complete, subject):
         with self.lock:
             self.reset_day()
             self.reserved -= reserved
             self.used += sent
             self.completed += int(complete)
+            player_reserved = max(0, self.player_reserved.get(subject, 0) - reserved)
+            if player_reserved:
+                self.player_reserved[subject] = player_reserved
+            else:
+                self.player_reserved.pop(subject, None)
+            if sent:
+                self.player_used[subject] = self.player_used.get(subject, 0) + sent
             self.save()
 
     def throttle(self, size):
@@ -124,13 +159,128 @@ class Limits:
             return {"day_china": self.day, "body_bytes": self.used,
                     "reserved_bytes": self.reserved, "requests": self.requests,
                     "completed_responses": self.completed,
-                    "bytes_per_second": self.rate, "daily_limit_bytes": self.daily_limit}
+                    "bytes_per_second": self.rate, "daily_limit_bytes": self.daily_limit,
+                    "per_player_daily_limit_bytes": self.player_daily_limit,
+                    "players_with_downloads": len(self.player_used)}
+
+
+def validate_ticket(header, key, now=None):
+    if not isinstance(header, str) or not header.startswith("Bearer "):
+        return None
+    token = header[7:]
+    if len(token) > 256:
+        return None
+    fields = token.split(".")
+    if len(fields) != 6 or fields[0] != TICKET_VERSION:
+        return None
+    _, player, issued_text, expires_text, nonce, signature = fields
+    try:
+        parsed = str(uuid.UUID(player))
+        issued = int(issued_text)
+        expires = int(expires_text)
+    except (ValueError, AttributeError):
+        return None
+    if (parsed != player or not re.fullmatch(r"[0-9]{10}", issued_text)
+            or not re.fullmatch(r"[0-9]{10}", expires_text)
+            or not re.fullmatch(r"[0-9a-f]{32}", nonce)
+            or not re.fullmatch(r"[0-9a-f]{64}", signature)):
+        return None
+    current = int(time.time()) if now is None else now
+    if (issued > current + 60 or expires <= current
+            or expires - issued < 1 or expires - issued > TICKET_MAX_AGE
+            or current - issued > TICKET_MAX_AGE):
+        return None
+    payload = ".".join(fields[:-1]).encode("ascii")
+    expected = hmac.new(key, payload, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, signature):
+        return None
+    subject = hmac.new(key, b"player-log-v1\0" + player.encode("ascii"),
+                       hashlib.sha256).hexdigest()[:20]
+    return subject
+
+
+def load_ticket_key(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 128:
+        raise ValueError("Ticket key must be a small regular file, not a symlink.")
+    mode = stat.S_IMODE(path.stat().st_mode)
+    if os.name == "posix" and mode & 0o077:
+        raise ValueError("Ticket key file must not be accessible by group or other users.")
+    value = path.read_text(encoding="ascii").strip()
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", value):
+        raise ValueError("Ticket key file must contain 64 hexadecimal characters.")
+    return bytes.fromhex(value)
+
+
+class RejectionAudit:
+    """Raw source IPs are written only to seven-day rejection logs."""
+
+    DAILY_UNIQUE_RECORD_LIMIT = 10_000
+
+    def __init__(self, base_path):
+        self.base_path = Path(base_path) if base_path else None
+        self.lock = threading.Lock()
+        self.day = datetime.now(CHINA).date()
+        self.seen = set()
+        self.capped = False
+        if self.base_path is not None:
+            self.base_path.parent.mkdir(parents=True, exist_ok=True)
+        self.prune()
+
+    def prune(self):
+        if self.base_path is None:
+            return
+        with self.lock:
+            self._prune()
+
+    def _prune(self):
+        cutoff = datetime.now(CHINA).date() - timedelta(days=6)
+        prefix = self.base_path.stem + "-"
+        for path in self.base_path.parent.glob(prefix + "*.log"):
+            match = re.fullmatch(re.escape(prefix) + r"(\d{8})\.log", path.name)
+            if match:
+                try:
+                    if datetime.strptime(match.group(1), "%Y%m%d").date() < cutoff:
+                        path.unlink(missing_ok=True)
+                except (OSError, ValueError):
+                    pass
+
+    def record(self, source_ip, status, reason):
+        if self.base_path is None:
+            return
+        try:
+            safe_ip = str(ipaddress.ip_address(source_ip))
+        except ValueError:
+            safe_ip = "invalid"
+        now = datetime.now(CHINA)
+        path = self.base_path.with_name(
+            f"{self.base_path.stem}-{now.strftime('%Y%m%d')}.log")
+        with self.lock:
+            self._prune()
+            if now.date() != self.day:
+                self.day = now.date()
+                self.seen.clear()
+                self.capped = False
+            identity = (safe_ip, int(status), str(reason))
+            if identity in self.seen:
+                return
+            if len(self.seen) >= self.DAILY_UNIQUE_RECORD_LIMIT:
+                if not self.capped:
+                    logging.warning("Rejected-source detail limit reached for the day.")
+                    self.capped = True
+                return
+            self.seen.add(identity)
+            new_file = not path.exists()
+            with path.open("a", encoding="utf-8") as log:
+                if new_file:
+                    os.chmod(path, 0o600)
+                log.write(f"{now.isoformat(timespec='seconds')} source_ip={safe_ip} "
+                          f"status={int(status)} reason={reason}\n")
 
 
 def source_kind(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.username is not None or parsed.password is not None
-            or parsed.fragment or parsed.port not in (None, 443)):
+            or parsed.query or parsed.fragment or parsed.port not in (None, 443)):
         raise ValueError("Invalid upstream URL")
     if parsed.hostname == "cdn.modrinth.com":
         return "modrinth"
@@ -193,16 +343,63 @@ def sha512(path):
     return digest.hexdigest()
 
 
+def checked_redirect(current, location):
+    target = urljoin(current, location)
+    parsed = urlsplit(target)
+    try:
+        port = parsed.port
+    except ValueError:
+        raise ValueError("Invalid upstream redirect")
+    host = (parsed.hostname or "").lower()
+    if (parsed.scheme != "https" or parsed.username is not None or parsed.password is not None
+            or parsed.fragment or port not in (None, 443)
+            or any(ord(char) < 32 or ord(char) == 127 for char in target)
+            or not (host in {"github.com", "yomua-cat.github.io"}
+                    or host.endswith(".githubusercontent.com"))):
+        raise ValueError("Unapproved upstream redirect")
+    return target
+
+
 def fetch(url, path, maximum=512 * 1024 * 1024):
-    # Use the system's CA store through curl, including on the macOS host.
-    subprocess.run([
-        "/usr/bin/curl", "-q", "--fail", "--silent", "--show-error", "--location",
-        "--proto", "=https", "--proto-redir", "=https",
-        "--connect-timeout", "15", "--max-time", "180", "--retry", "2",
-        "--max-filesize", str(maximum),
-        "--user-agent", "WaterLiorennaMirror/1.0",
-        "--output", str(path), url,
-    ], check=True, timeout=600)
+    current = url
+    for redirects in range(6):
+        parsed = urlsplit(current)
+        try:
+            port = parsed.port
+        except ValueError:
+            raise ValueError("Invalid upstream URL")
+        host = (parsed.hostname or "").lower()
+        allowed_host = host in {"github.com", "yomua-cat.github.io"}
+        if redirects > 0:
+            allowed_host = allowed_host or host.endswith(".githubusercontent.com")
+        if (parsed.scheme != "https" or parsed.username is not None or parsed.password is not None
+                or parsed.fragment or port not in (None, 443)
+                or not allowed_host):
+            raise ValueError("Unapproved upstream URL or redirect")
+
+        path.unlink(missing_ok=True)
+        try:
+            result = subprocess.run([
+                "/usr/bin/curl", "-q", "--config", "-", "--fail", "--silent", "--show-error",
+                "--max-redirs", "0", "--proto", "=https",
+                "--connect-timeout", "15", "--max-time", "180", "--retry", "2",
+                "--max-filesize", str(maximum),
+                "--user-agent", "WaterLiorennaMirror/1.0",
+                "--output", str(path), "--write-out", "%{http_code}\n%{redirect_url}",
+            ], input='url = "' + current.replace("\\", "\\\\").replace('"', '\\"') + '"\n',
+                capture_output=True, text=True, timeout=600, check=False)
+        except subprocess.TimeoutExpired:
+            raise ValueError("Upstream download timed out") from None
+        if result.returncode != 0:
+            raise ValueError(f"Upstream download failed (curl exit {result.returncode}).")
+        status, _, location = result.stdout.partition("\n")
+        if status == "200":
+            break
+        if status not in {"301", "302", "303", "307", "308"} or not location or redirects == 5:
+            raise ValueError("Upstream returned an unusable response.")
+        current = checked_redirect(current, location.strip())
+    else:
+        raise ValueError("Too many upstream redirects.")
     if path.stat().st_size > maximum:
         raise ValueError("Upstream file exceeds limit")
 
@@ -245,7 +442,9 @@ class Mirror:
             staging = Path(tempfile.mkdtemp(prefix=".sync-", dir=self.snapshots))
             try:
                 fetch(PAGES + "manifest.tsv", staging / "manifest.tsv", 2 * 1024 * 1024)
+                fetch(PAGES + "manifest.tsv.sig", staging / "manifest.tsv.sig", 1024)
                 fetch(PAGES + "bootstrap.tsv", staging / "bootstrap.tsv", 2 * 1024 * 1024)
+                fetch(PAGES + "bootstrap.tsv.sig", staging / "bootstrap.tsv.sig", 1024)
                 manifest = (staging / "manifest.tsv").read_text(encoding="utf-8")
                 metadata, files = records(manifest)
                 records((staging / "bootstrap.tsv").read_text(encoding="utf-8"), state=True)
@@ -318,7 +517,7 @@ class Mirror:
         if not url.startswith(PREFIX) or "?" in url or "#" in url:
             return None
         name = url[len(PREFIX):]
-        if name in ("manifest.tsv", "bootstrap.tsv"):
+        if name in ("manifest.tsv", "manifest.tsv.sig", "bootstrap.tsv", "bootstrap.tsv.sig"):
             return self.root / "current" / name
         if name.startswith("files/") and HASH.fullmatch(name[6:]):
             return self.objects / name[6:]
@@ -335,12 +534,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.respond(True)
 
     def respond(self, with_body):
-        if not self.server.limits.admit(self.client_address[0]):
+        source_ip = self.client_address[0]
+        if not self.server.limits.admit(source_ip):
             self.reject(429, "Request limit reached", 60)
             return
-        if not hmac.compare_digest(
-                self.headers.get("Authorization", "").encode(),
-                ("Bearer " + self.server.token).encode()):
+        subject = validate_ticket(self.headers.get("Authorization", ""), self.server.ticket_key)
+        if subject is None:
             self.reject(403, "Access denied")
             return
         if self.path in (PREFIX + "manifest.tsv", PREFIX + "bootstrap.tsv"):
@@ -354,8 +553,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return
         if self.path == PREFIX + "status.json":
             path = self.server.mirror.root / "current" / "status.json"
+            request_type = "status"
+        elif self.path == PREFIX + "manifest.tsv":
+            path = self.server.mirror.public_file(self.path)
+            request_type = "manifest"
+        elif self.path == PREFIX + "bootstrap.tsv":
+            path = self.server.mirror.public_file(self.path)
+            request_type = "bootstrap"
+        elif self.path == PREFIX + "manifest.tsv.sig":
+            path = self.server.mirror.public_file(self.path)
+            request_type = "manifest-signature"
+        elif self.path == PREFIX + "bootstrap.tsv.sig":
+            path = self.server.mirror.public_file(self.path)
+            request_type = "bootstrap-signature"
+        elif self.path.startswith(PREFIX + "files/"):
+            path = self.server.mirror.public_file(self.path)
+            request_type = "file"
         else:
             path = self.server.mirror.public_file(self.path)
+            request_type = "other"
         try:
             stream = path.open("rb") if path else None
         except FileNotFoundError:
@@ -367,7 +583,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         with stream:
             size = os.fstat(stream.fileno()).st_size
             if with_body:
-                if not self.server.limits.reserve(size):
+                if not self.server.limits.reserve(size, subject):
                     self.reject(503, "Daily download budget reached", 3600)
                     return
                 reserved = size
@@ -391,9 +607,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             except (ConnectionError, socket.timeout, ssl.SSLError):
                 with_body = False
             finally:
-                self.server.limits.finish(reserved, sent, with_body and sent == size)
-                logging.info("response status=200 body_bytes=%s complete=%s",
-                             sent, with_body and sent == size)
+                self.server.limits.finish(reserved, sent, with_body and sent == size, subject)
+                logging.info("request player=%s type=%s status=200 body_bytes=%s complete=%s",
+                             subject, request_type, sent, with_body and sent == size)
 
     def send_error(self, code, message=None, explain=None):
         # Unsupported methods and malformed HTTP receive no reflection body.
@@ -406,6 +622,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send_header("Retry-After", str(retry))
         self.end_headers()
         logging.info("rejected status=%s reason=%s", status, message)
+        self.server.reject_audit.record(self.client_address[0], status, message)
 
     def log_message(self, message, *args):
         # Do not persist Authorization headers or untrusted request text.
@@ -426,6 +643,7 @@ class Server(http.server.ThreadingHTTPServer):
         with self.active_lock:
             current = self.active.get(address[0], 0)
             if sum(self.active.values()) >= self.connection_limit or current >= self.per_ip_limit:
+                self.reject_audit.record(address[0], 429, "connection_limit")
                 self.shutdown_request(request)
                 return
             self.active[address[0]] = current + 1
@@ -458,6 +676,7 @@ class Server(http.server.ThreadingHTTPServer):
                 self.RequestHandlerClass(connection, address, self)
         except (ssl.SSLError, socket.timeout, ConnectionError) as error:
             logging.info("Closed client connection: %s", error)
+            self.reject_audit.record(address[0], 400, "tls_handshake")
 
 
 def main():
@@ -469,15 +688,17 @@ def main():
     parser.add_argument("--interval", type=int, default=300)
     parser.add_argument("--cert", type=Path)
     parser.add_argument("--key", type=Path)
-    parser.add_argument("--token-file", type=Path)
+    parser.add_argument("--ticket-key-file", type=Path)
     parser.add_argument("--bytes-per-second", type=int, default=2 * 1024 * 1024)
     parser.add_argument("--daily-bytes", type=int, default=5 * 1024 ** 3)
+    parser.add_argument("--per-player-daily-bytes", type=int, default=PLAYER_DAILY_DEFAULT)
     parser.add_argument("--connections", type=int, default=8)
     parser.add_argument("--per-ip", type=int, default=2)
     parser.add_argument("--requests-per-minute", type=int, default=600)
     parser.add_argument("--keep-days", type=int, default=7)
     parser.add_argument("--keep-snapshots", type=int, default=3)
     parser.add_argument("--log-file", type=Path)
+    parser.add_argument("--reject-log-file", type=Path)
     args = parser.parse_args()
     handler = (RotatingFileHandler(args.log_file, maxBytes=5 * 1024 * 1024, backupCount=4)
                if args.log_file else logging.StreamHandler())
@@ -489,14 +710,16 @@ def main():
     if args.sync_only:
         mirror.sync()
         return
-    if (not args.cert or not args.key or not args.token_file
+    if (not args.cert or not args.key or not args.ticket_key_file
             or not 1 <= args.port <= 65535 or args.interval < 30
             or args.bytes_per_second < 65536 or args.daily_bytes < 65536
+            or args.per_player_daily_bytes < 65536
             or min(args.connections, args.per_ip, args.requests_per_minute) < 1):
-        parser.error("Invalid serve settings; certificate, key and token file are required")
-    token = args.token_file.read_text().strip()
-    if not re.fullmatch(r"[0-9a-f]{64}", token):
-        parser.error("The access token must contain 64 hexadecimal characters")
+        parser.error("Invalid serve settings; TLS certificate and a ticket key file are required")
+    try:
+        ticket_key = load_ticket_key(args.ticket_key_file)
+    except (OSError, UnicodeError, ValueError) as failure:
+        parser.error(str(failure))
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.minimum_version = ssl.TLSVersion.TLSv1_2
     tls.load_cert_chain(args.cert, args.key)
@@ -504,9 +727,16 @@ def main():
     server.mirror = mirror
     server.max_age = max(3600, args.interval * 3)
     server.tls = tls
-    server.token = token
+    server.ticket_key = ticket_key
     server.limits = Limits(args.root / "traffic.json", args.bytes_per_second,
-                           args.daily_bytes, args.requests_per_minute)
+                           args.daily_bytes, args.requests_per_minute,
+                           args.per_player_daily_bytes)
+    reject_path = args.reject_log_file
+    if reject_path is None:
+        reject_path = (
+            args.log_file.with_name(args.log_file.stem + "-rejected")
+            if args.log_file is not None else args.root / "mirror-rejected")
+    server.reject_audit = RejectionAudit(reject_path)
 
     def synchronize():
         while True:
@@ -521,6 +751,7 @@ def main():
         while True:
             time.sleep(60)
             logging.info("Traffic %s", server.limits.status())
+            server.reject_audit.prune()
 
     threading.Thread(target=record_traffic, name="traffic-log", daemon=True).start()
     logging.info("Serving HTTPS on %s:%s, path %s", args.bind, args.port, PREFIX)

@@ -1,7 +1,11 @@
 # Update Metadata
 
 GitHub Pages serves two tab-separated UTF-8 files from the pack repository:
-`manifest.tsv` and `bootstrap.tsv`.
+`manifest.tsv` and `bootstrap.tsv`. Each file has a detached Ed25519 signature in
+the adjacent `.sig` file, encoded as one Base64 line. Maintenance verifies the
+exact downloaded bytes against its pinned public key before parsing either
+metadata file. Sign both files after they are generated; do not reformat or
+rewrite them after signing.
 
 ## Manifest
 
