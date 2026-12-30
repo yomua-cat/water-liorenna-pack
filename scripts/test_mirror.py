@@ -63,6 +63,12 @@ class TestMirror(unittest.TestCase):
         else:
             raise AssertionError(url)
 
+    def test_sync_restores_missing_signature_sidecar(self):
+        (self.root/'current'/'manifest.tsv.sig').unlink()
+        self.mirror.sync()
+        self.assertTrue((self.root/'current'/'manifest.tsv.sig').is_file())
+        self.assertTrue((self.root/'current'/'bootstrap.tsv.sig').is_file())
+
     def test_publish_retention(self):
         current = self.root/'current'
         old = current.resolve()

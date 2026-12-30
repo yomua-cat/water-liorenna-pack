@@ -461,11 +461,15 @@ class Mirror:
                 github_files = {f[3]: f for f in files if source_kind(f[4]) == "github"}
                 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
                     list(pool.map(self.cache, github_files.values()))
+                metadata_names = (
+                    "manifest.tsv", "manifest.tsv.sig",
+                    "bootstrap.tsv", "bootstrap.tsv.sig",
+                )
                 if (current.is_dir()
-                        and (current / "manifest.tsv").read_bytes()
-                        == (staging / "manifest.tsv").read_bytes()
-                        and (current / "bootstrap.tsv").read_bytes()
-                        == (staging / "bootstrap.tsv").read_bytes()):
+                        and all((current / name).is_file()
+                                and (current / name).read_bytes()
+                                == (staging / name).read_bytes()
+                                for name in metadata_names)):
                     write_json(self.checked, {"timestamp": time.time()})
                     self.prune()
                     logging.info("Mirror already current")
