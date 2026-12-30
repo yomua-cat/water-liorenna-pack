@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = parseArgs(process.argv.slice(2));
 const instance = path.resolve(args.instance ?? process.env.WATER_LIORENNA_INSTANCE ?? "");
-const maintenanceVersion = "1.4.5";
+const maintenanceVersion = "1.4.6";
 const maintenanceJar = path.resolve(
   args["maintenance-jar"] ??
     path.join(root, "..", "water-liorenna-maintenance", `build/libs/water-liorenna-maintenance-${maintenanceVersion}.jar`),
 );
-const version = args.version ?? "1.3.3";
+const version = args.version ?? "1.3.4";
 const minecraftVersion = "1.21.11";
 const fabricLoaderVersion = "0.20.1";
 const pagesBase = "https://yomua-cat.github.io/water-liorenna-pack";
@@ -77,6 +77,7 @@ if (maintenanceInfo.version !== maintenanceVersion) {
 const configFiles = await syncConfigFiles(instance);
 await syncKeyDefaults(instance);
 const modFiles = await listFiles(path.join(instance, "mods"), (file) => file.endsWith(".jar"));
+await verifyMaintenanceDependencies(maintenanceInfo, modFiles);
 const packagedModFiles = await listFiles(path.join(overridesRoot, "mods"), (file) => file.endsWith(".jar"));
 const packagedModPaths = new Set(
   packagedModFiles.map((file) => `mods/${path.relative(path.join(overridesRoot, "mods"), file).split(path.sep).join("/")}`),
@@ -199,6 +200,7 @@ await writeManifest(managedFiles, version);
 await writeModrinthIndex(managedFiles, version);
 await writeInitialState(managedFiles, version);
 await writeBootstrapState(instance, managedFiles, customMaintenancePath);
+await signUpdateMetadata();
 await writePackageManifest(maintenanceJar, customMaintenancePath);
 console.log(`Built ${managedFiles.length} managed entries: ${countKind(managedFiles, "mod")} mods, ${countKind(managedFiles, "resourcepack")} resource packs, ${countKind(managedFiles, "config")} config files.`);
 console.log(`Modrinth files matched by SHA-512: ${managedFiles.filter((file) => file.versionId).length}`);
@@ -226,10 +228,31 @@ async function inspectMaintenanceJar(jarPath) {
   const modDependencies = Object.keys(metadata.depends ?? {}).filter(
     (id) => !["minecraft", "fabricloader", "java"].includes(id),
   );
-  if (modDependencies.length) {
-    throw new Error(`Maintenance must run without other mods. Found: ${modDependencies.join(", ")}`);
+  if (modDependencies.some((id) => id !== "fabric-api")) {
+    throw new Error(`Maintenance has unsupported mod dependencies: ${modDependencies.join(", ")}`);
   }
-  return { version: metadata.version };
+  return { version: metadata.version, fabricApiVersion: metadata.depends?.["fabric-api"] ?? null };
+}
+
+async function verifyMaintenanceDependencies(maintenanceInfo, modFiles) {
+  if (!maintenanceInfo.fabricApiVersion) {
+    return;
+  }
+  for (const file of modFiles) {
+    const output = spawnSync("unzip", ["-p", file, "fabric.mod.json"], { encoding: "utf8" });
+    if (output.status !== 0) {
+      continue;
+    }
+    try {
+      const metadata = JSON.parse(output.stdout);
+      if (metadata.id === "fabric-api" && metadata.version === maintenanceInfo.fabricApiVersion) {
+        return;
+      }
+    } catch {
+      // Other mod metadata is irrelevant to this dependency check.
+    }
+  }
+  throw new Error(`Maintenance requires Fabric API ${maintenanceInfo.fabricApiVersion}, but the instance does not contain that exact version.`);
 }
 
 // Like servers.dat, these are first-import defaults, never managed updates.
@@ -403,6 +426,25 @@ async function writeManifest(files, packVersion) {
     lines.push(["file", file.path, file.kind, file.sha512, file.url].join("\t"));
   }
   await writeFile(path.join(root, "manifest.tsv"), `${lines.join("\n")}\n`, "utf8");
+}
+
+async function signUpdateMetadata() {
+  const privateKey = path.join(root, "manifest-signing-private.pk8");
+  if (!(await exists(privateKey))) {
+    throw new Error("Missing local Ed25519 manifest signing key.");
+  }
+  const java = process.env.JAVA_HOME
+    ? path.join(process.env.JAVA_HOME, "bin", "java")
+    : "java";
+  const source = path.join(root, "scripts", "SignMetadata.java");
+  const result = spawnSync(java, [source, "sign", privateKey,
+    path.join(root, "manifest.tsv"), path.join(root, "bootstrap.tsv")], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  if (result.status !== 0) {
+    throw new Error(`Could not sign update metadata: ${(result.stderr || result.stdout).trim()}`);
+  }
 }
 
 async function writeModrinthIndex(files, packVersion) {
